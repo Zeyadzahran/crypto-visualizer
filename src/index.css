@@ -1,0 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&display=swap");
+
+:root {
+  --paper: #f1ebdf;
+  --card: #fffaf0;
+  --ink: #141414;
+  --red: #ff4a1c;
+  --blue: #2a4dff;
+  --yellow: #ffd23f;
+  --display: "Archivo Black", Impact, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  /* faint dot grid, like graph paper */
+  background-image: radial-gradient(#d6cdbb 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--mono);
+}
+
+.page { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
+
+/* ---------- title ---------- */
+.top { display: flex; align-items: center; gap: 14px 24px; margin-bottom: 20px; flex-wrap: wrap; }
+.top h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(44px, 8vw, 76px);
+  line-height: 0.9;
+  letter-spacing: -2px;
+}
+.top .dash { color: var(--red); }
+.sticker {
+  font-family: var(--display);
+  font-size: 18px;
+  background: var(--yellow);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 4px 10px;
+  transform: rotate(-6deg) translateY(-14px);
+}
+
+/* ---------- input ---------- */
+.input-wrap { position: relative; flex: 1 1 320px; }
+.input-wrap input {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 24px;
+  padding: 14px 80px 14px 18px;
+  background: var(--card);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  outline: none;
+}
+.input-wrap input:focus { box-shadow: 6px 6px 0 var(--blue); }
+.count {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  font-size: 14px; opacity: 0.5;
+}
+
+/* ---------- stage ---------- */
+.stage {
+  background: var(--card);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+/* keep title + stage + controls on one screen */
+.stage-svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 230px); min-height: 260px; }
+.stage-svg .display { font-family: var(--display); }
+.stage-svg .mono { font-family: var(--mono); }
+.stage-svg .cap { font-family: var(--display); font-size: 34px; fill: var(--ink); }
+.stage-svg .cap-num { font-family: var(--mono); font-size: 20px; fill: var(--red); }
+
+/* ---------- controls ---------- */
+.controls { display: flex; align-items: stretch; gap: 8px; margin-top: 20px; }
+.ctl {
+  flex: none;
+  width: 48px; height: 48px;
+  font-size: 18px; font-family: var(--mono);
+  background: var(--card); color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+.ctl:active { transform: translate(3px, 3px); box-shadow: none; }
+.ctl.play { background: var(--yellow); }
+.ctl.speed { font-size: 14px; }
+
+.track {
+  position: relative; flex: 1; display: flex;
+  border: 2.5px solid var(--ink); background: var(--card);
+  min-width: 0;
+}
+.track-fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  background: var(--yellow);
+  pointer-events: none;
+}
+.track-seg {
+  position: relative; flex-basis: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-right: 2px solid var(--ink);
+  font-size: 12px; white-space: nowrap; overflow: hidden;
+  padding: 0 4px;
+}
+.track-seg:last-of-type { border-right: none; }
+.track-seg.on { font-weight: 500; }
+.track-seg.on span { background: var(--ink); color: var(--card); padding: 1px 5px; }
+.track input[type="range"] {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .track-seg span { display: none; }
+  .track-seg.on span { display: inline; }
+}
+
+/* ---------- hash line ---------- */
+.result {
+  display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap;
+  margin-top: 22px; font-size: 15px;
+}
+.result-label {
+  font-family: var(--display); font-size: 13px;
+  background: var(--ink); color: var(--card); padding: 2px 8px;
+}
+.result code { word-break: break-all; }
