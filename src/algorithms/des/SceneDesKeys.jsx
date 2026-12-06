@@ -1,5 +1,5 @@
 import { bitsToHex } from "./des";
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, lerp, clamp, easeOut, easeInOut } from "../../scenes/util";
 import { DES_KEYS_INTRO_MS, desKeyStart, desKeyDuration } from "./pacing";
 

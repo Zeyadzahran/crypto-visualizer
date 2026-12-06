@@ -1,5 +1,5 @@
 import { K, toHex32 } from "./sha256";
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, lerp, clamp, easeOut, easeInOut } from "../../scenes/util";
 import { roundStart, roundDuration } from "./pacing";
 

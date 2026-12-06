@@ -1,4 +1,4 @@
-import { Hint } from "../../scenes/parts";
+import { Hint } from "../../components/parts";
 import { C, appear } from "../../scenes/util";
 import AlphabetRows from "./AlphabetRows";
 

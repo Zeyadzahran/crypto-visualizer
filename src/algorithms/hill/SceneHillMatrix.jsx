@@ -1,4 +1,4 @@
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, easeOut } from "../../scenes/util";
 
 function MatrixGrid({ matrix, x0, y0, cell, gap, fill, label, sublabel, highlight, opacity = 1 }) {

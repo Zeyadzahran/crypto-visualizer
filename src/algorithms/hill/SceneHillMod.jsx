@@ -1,5 +1,5 @@
 import { ALPHABET } from "../mod26";
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, lerp, easeOut } from "../../scenes/util";
 
 // Scene 4: Take every raw dot-product sum, reduce mod 26, and map to A..Z

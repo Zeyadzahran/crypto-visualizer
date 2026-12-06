@@ -1,4 +1,4 @@
-import { Tile } from "../../scenes/parts";
+import { Tile } from "../../components/parts";
 import { C } from "../../scenes/util";
 import { CELL, cx, cy } from "./layout";
 

@@ -1,4 +1,4 @@
-import { Hint } from "../../scenes/parts";
+import { Hint } from "../../components/parts";
 import { C, stepAt } from "../../scenes/util";
 import StateGrid from "./StateGrid";
 

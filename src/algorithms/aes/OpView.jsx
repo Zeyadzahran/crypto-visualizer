@@ -1,6 +1,6 @@
 import { INV_MIX, INV_SBOX, MIX, SBOX, hex2 } from "./aes";
 import { C, clamp } from "../../scenes/util";
-import { Arrow } from "../../scenes/parts";
+import { Arrow } from "../../components/parts";
 import { COL_FILLS } from "./colors";
 import StateGrid from "./StateGrid";
 

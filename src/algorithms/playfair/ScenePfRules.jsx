@@ -1,4 +1,4 @@
-import { Arrow, Note, Tile } from "../../scenes/parts";
+import { Arrow, Note, Tile } from "../../components/parts";
 import { C, appear, lerp, rowLayout, stepAt } from "../../scenes/util";
 import PlayfairGrid from "./PlayfairGrid";
 import { CELL, cx, cy } from "./layout";

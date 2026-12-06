@@ -1,4 +1,4 @@
-import { Hint, Note, Tile } from "../../scenes/parts";
+import { Hint, Note, Tile } from "../../components/parts";
 import { C, appear, rowLayout, stepAt } from "../../scenes/util";
 
 const XOR_ROWS = [

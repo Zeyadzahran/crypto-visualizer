@@ -1,5 +1,5 @@
 import { Block } from "./Block";
-import { C, rowLayout } from "./util";
+import { C, rowLayout } from "../scenes/util";
 
 // Shared building blocks for the classical cipher scenes (1000 × 600 viewBox).
 

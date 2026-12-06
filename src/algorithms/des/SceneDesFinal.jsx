@@ -1,5 +1,5 @@
 import { bitsToHex } from "./des";
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, lerp, easeOut, easeInOut } from "../../scenes/util";
 
 // Scene 5: Final 32-bit swap (R16 || L16) -> Final Permutation (FP = IP^-1)

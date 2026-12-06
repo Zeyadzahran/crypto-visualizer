@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { DES_PRESETS, desTrace, parseBlock64 } from "./des";
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C } from "../../scenes/util";
 import { polyPoints, sampleWord, useLiveSeconds } from "../../components/previews/live";
 import { PreviewSvg, PulsePacket } from "../../components/previews/parts";

@@ -1,4 +1,4 @@
-import { Arrow, Note, ProgressRows, Tile } from "../../scenes/parts";
+import { Arrow, Note, ProgressRows, Tile } from "../../components/parts";
 import { C, appear, stepAt } from "../../scenes/util";
 
 // Affine scene 2: walk through the message letter by letter.

@@ -1,4 +1,4 @@
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, lerp, easeOut, easeInOut } from "../../scenes/util";
 
 // Scene 5: Glue the transformed output letters together into the final cipher/plaintext.

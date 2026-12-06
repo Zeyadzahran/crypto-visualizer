@@ -1,6 +1,6 @@
 import { hex2 } from "./aes";
 import { C, appear, lerp, rowLayout } from "../../scenes/util";
-import { Hint, Tile } from "../../scenes/parts";
+import { Hint, Tile } from "../../components/parts";
 import { COL_FILLS } from "./colors";
 
 // ---------- 1. input bytes → state ----------

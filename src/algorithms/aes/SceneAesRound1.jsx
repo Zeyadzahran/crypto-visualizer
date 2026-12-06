@@ -1,4 +1,4 @@
-import { Hint } from "../../scenes/parts";
+import { Hint } from "../../components/parts";
 import { stepAt } from "../../scenes/util";
 import OpView from "./OpView";
 

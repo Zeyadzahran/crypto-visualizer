@@ -1,5 +1,5 @@
 import { toHex32, sigma0, sigma1 } from "./sha256";
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, lerp, clamp, easeOut, easeInOut } from "../../scenes/util";
 import { WORDS_INTRO_MS, wordStart, wordDuration } from "./pacing";
 

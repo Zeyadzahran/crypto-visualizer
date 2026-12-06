@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { ALPHABET } from "../mod26";
-import { Note, Tile } from "../../scenes/parts";
+import { Note, Tile } from "../../components/parts";
 import { C, appear, rowLayout, stepAt } from "../../scenes/util";
 
 // 26 × 26 table: row = key letter, each row is the alphabet shifted by that letter.

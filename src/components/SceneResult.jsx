@@ -1,5 +1,5 @@
 import { Arrow, Hint, Note, Tile } from "./parts";
-import { C, appear, rowLayout } from "./util";
+import { C, appear, rowLayout } from "../scenes/util";
 
 // Last scene for every classical cipher: input row → output row, then the
 // full text. Uses `trace.resultIn` when the input was changed first (e.g. padding).

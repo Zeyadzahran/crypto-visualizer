@@ -1,5 +1,5 @@
 import { toBin8 } from "./sha256";
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, lerp, easeOut } from "../../scenes/util";
 
 // For each byte: which character it belongs to, and its place in that character.
