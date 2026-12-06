@@ -1,6 +1,6 @@
 // One entry per cipher that uses the shared CipherPage. The page,
 // the router and the home page cards all read from this list, so adding a
-// cipher only needs a `*Trace` function (src/crypto/), its scenes, and an entry below.
+// cipher only needs a `*Trace` function (src/crypto/classical/), its scenes, and an entry below.
 //
 // Entry fields:
 //   group     – "modern" or "classical" (default) — where it shows on the home page
@@ -17,26 +17,18 @@
 //   resultIn  – (optional, on the trace) input text to show in the result scene
 //   preview   – id of the scene that loops on the home page card
 
-import {
-  affineTrace,
-  monoTrace,
-  playfairTrace,
-  railFenceTrace,
-  rowTransTrace,
-  vernamTrace,
-  vigenereTrace,
-} from "../crypto/classical";
+import { affineTrace } from "../crypto/classical/affine";
+import { monoTrace } from "../crypto/classical/mono";
+import { playfairTrace } from "../crypto/classical/playfair";
+import { railFenceTrace, rowTransTrace } from "../crypto/classical/transposition";
+import { vernamTrace } from "../crypto/classical/vernam";
+import { vigenereTrace } from "../crypto/classical/vigenere";
 import { aesTrace, printable } from "../crypto/aes";
 import SceneResult from "./classic/SceneResult";
-import {
-  AES_KEYS_MS,
-  SceneAesFirstKey,
-  SceneAesKeys,
-  SceneAesOut,
-  SceneAesRound1,
-  SceneAesRounds,
-  SceneAesState,
-} from "./aes/scenes";
+import { SceneAesState } from "./aes/SceneAesState";
+import { AES_KEYS_MS, SceneAesKeys } from "./aes/SceneAesKeys";
+import { SceneAesFirstKey, SceneAesRound1, SceneAesRounds } from "./aes/SceneAesRounds";
+import { SceneAesOut } from "./aes/SceneAesOut";
 import { stepMs } from "./util";
 import { SceneAffineKey, SceneAffineSteps } from "./classic/affine";
 import { SceneMonoAlphabet, SceneMonoSwap } from "./classic/mono";

@@ -1,4 +1,4 @@
-import { ALPHABET } from "../../crypto/hill";
+import { ALPHABET } from "../../crypto/mod26";
 import { Block } from "../Block";
 import { C, seg, lerp, easeOut } from "../util";
 

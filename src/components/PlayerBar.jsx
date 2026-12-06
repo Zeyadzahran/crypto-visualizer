@@ -1,47 +1,13 @@
 import { useEffect, useMemo } from "react";
-
-// Width share of each scene on the timeline bar. Mostly by duration, but every scene
-// gets at least 85% of an equal share so short scenes still have room for their label.
-// Returns [{ x, w }] as fractions of the bar (0 → 1).
-function segmentLayout(scenes) {
-  const n = scenes.length;
-  const min = 0.85 / n;
-  const fixed = new Set();
-  let widths;
-  for (;;) {
-    const freeDur = scenes.reduce((sum, s, i) => (fixed.has(i) ? sum : sum + s.dur), 0);
-    const rest = 1 - min * fixed.size;
-    widths = scenes.map((s, i) => (fixed.has(i) ? min : (rest * s.dur) / freeDur));
-    const tooSmall = widths.map((w, i) => (!fixed.has(i) && w < min ? i : -1)).filter((i) => i >= 0);
-    if (tooSmall.length === 0) break;
-    tooSmall.forEach((i) => fixed.add(i));
-  }
-  let x = 0;
-  return widths.map((w) => {
-    const seg = { x, w };
-    x += w;
-    return seg;
-  });
-}
+import { barLayout } from "../viz/sceneTimeline";
 
 // `steps` (optional): { name, times } — adds ‹ / › buttons that pause on the
 // previous / next time in `times` (e.g. the end of each SHA-256 round).
 export default function PlayerBar({ player, scenes, activeIndex, steps }) {
   const { toggle } = player;
 
-  // The bar isn't linear in time any more, so map time ↔ bar position scene by scene
-  const layout = useMemo(() => segmentLayout(scenes), [scenes]);
-  const toPos = (time) => {
-    let i = scenes.findIndex((s) => time < s.start + s.dur);
-    if (i === -1) i = scenes.length - 1;
-    const local = Math.min(Math.max(0, time - scenes[i].start), scenes[i].dur);
-    return layout[i].x + (layout[i].w * local) / scenes[i].dur;
-  };
-  const toTime = (pos) => {
-    let i = layout.findIndex((g) => pos < g.x + g.w);
-    if (i === -1) i = scenes.length - 1;
-    return scenes[i].start + ((pos - layout[i].x) / layout[i].w) * scenes[i].dur;
-  };
+  // Short scenes get extra room for their labels, so the bar is not linear in time
+  const { segments, toPos, toTime } = useMemo(() => barLayout(scenes), [scenes]);
 
   const stepTo = (dir) => {
     const t = player.time;
@@ -105,7 +71,7 @@ export default function PlayerBar({ player, scenes, activeIndex, steps }) {
           <div
             key={s.id}
             className={`track-seg ${i === activeIndex ? "on" : ""}`}
-            style={{ flexGrow: layout[i].w }}
+            style={{ flexGrow: segments[i].w }}
           >
             <span>{s.label}</span>
           </div>

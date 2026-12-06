@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { ALPHABET } from "../../crypto/hill";
+import { ALPHABET } from "../../crypto/mod26";
 import { C, appear, rowLayout, stepAt } from "../util";
 import { Hint, Note, Tile } from "../parts";
 

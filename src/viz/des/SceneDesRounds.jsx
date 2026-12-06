@@ -1,6 +1,6 @@
 import { Block } from "../Block";
 import { C, seg, lerp, clamp, easeOut, easeInOut } from "../util";
-import { desRoundStart, desRoundDuration } from "./desTimeline";
+import { desRoundStart, desRoundDuration } from "./pacing";
 
 const RW = 228;
 const RH = 76;

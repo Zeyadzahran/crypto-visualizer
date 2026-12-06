@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { initialKeys } from "../viz/ciphers";
 import { Note } from "../viz/parts";
 import { buildTimeline } from "../viz/sceneTimeline";
-import { usePlayer } from "../viz/usePlayer";
+import { usePlayer, useRestartOnChange } from "../viz/usePlayer";
+import StageFrame from "../viz/StageFrame";
 import NavBar from "../components/NavBar";
 import PlayerBar from "../components/PlayerBar";
 
@@ -25,15 +26,7 @@ export default function CipherPage({ cipher, onNavigate }) {
   const now = timeline.locate(player.time);
 
   // Replay from the start shortly after the user stops typing
-  const didMount = useRef(false);
-  useEffect(() => {
-    if (!didMount.current) {
-      didMount.current = true;
-      return;
-    }
-    const id = setTimeout(restart, 450);
-    return () => clearTimeout(id);
-  }, [message, keys, mode, restart]);
+  useRestartOnChange(restart, [message, keys, mode]);
 
   const maxChars = (m) => (typeof cipher.maxChars === "function" ? cipher.maxChars(m) : cipher.maxChars);
   const clean = (raw, m) => (cipher.cleanMessage ?? lettersOnly)(raw, maxChars(m), m);
@@ -125,15 +118,9 @@ export default function CipherPage({ cipher, onNavigate }) {
       </div>
 
       <div className="stage stage-compact">
-        <svg viewBox="0 0 1000 600" className="stage-svg" role="img" aria-label={now.scene.label}>
-          <text x={40} y={70} className="cap-num">
-            0{now.index + 1}
-          </text>
-          <text x={92} y={70} className="cap">
-            {now.scene.label}
-          </text>
+        <StageFrame now={now}>
           {trace.error ? <Note>{trace.error}</Note> : <View trace={trace} p={now.p} keys={keys} dur={now.scene.dur} />}
-        </svg>
+        </StageFrame>
       </div>
 
       <PlayerBar player={player} scenes={timeline.scenes} activeIndex={now.index} />

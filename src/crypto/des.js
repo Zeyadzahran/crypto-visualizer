@@ -192,10 +192,6 @@ export function bitsToAscii(bits) {
   return out;
 }
 
-export function bitsToBinStr(bits) {
-  return bits.join("");
-}
-
 // ASCII text → bytes. Unprintable bytes are written as \xHH escapes (e.g. "\x01#Eg"),
 // so any 8-byte block can be shown and typed as text.
 export function asciiToBytes(text) {

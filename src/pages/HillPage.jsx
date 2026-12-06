@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { HILL_PRESETS, hillTrace, mod } from "../crypto/hill";
-import { buildHillTimeline } from "../viz/hill/hillTimeline";
-import HillStage from "../viz/hill/HillStage";
-import { usePlayer } from "../viz/usePlayer";
+import { useMemo, useState } from "react";
+import { HILL_PRESETS, hillTrace } from "../crypto/hill";
+import { mod } from "../crypto/mod26";
+import { buildHillTimeline } from "../viz/hill/timeline";
+import StageFrame from "../viz/StageFrame";
+import { usePlayer, useRestartOnChange } from "../viz/usePlayer";
 import NavBar from "../components/NavBar";
 import PlayerBar from "../components/PlayerBar";
 
@@ -24,17 +25,12 @@ export default function HillPage({ onNavigate }) {
   const player = usePlayer(timeline.total);
   const { restart } = player;
   const now = timeline.locate(player.time);
+  const View = now.scene.View;
 
   const matrixKey = JSON.stringify(matrix);
-  const didMount = useRef(false);
-  useEffect(() => {
-    if (!didMount.current) {
-      didMount.current = true;
-      return;
-    }
-    const id = setTimeout(restart, 450);
-    return () => clearTimeout(id);
-  }, [message, matrixKey, mode, restart]);
+
+  // Replay from the start shortly after the user stops typing
+  useRestartOnChange(restart, [message, matrixKey, mode]);
 
   const onType = (e) => {
     const v = e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, MAX_CHARS);
@@ -174,7 +170,9 @@ export default function HillPage({ onNavigate }) {
       </div>
 
       <div className="stage stage-compact">
-        <HillStage trace={trace} now={now} />
+        <StageFrame now={now}>
+          <View trace={trace} p={now.p} local={now.local} />
+        </StageFrame>
       </div>
 
       <PlayerBar player={player} scenes={timeline.scenes} activeIndex={now.index} />

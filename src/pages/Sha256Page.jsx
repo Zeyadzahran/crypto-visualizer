@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { sha256Trace } from "../crypto/sha256";
-import { ROUND_STOPS, SCENES, TOTAL, locate } from "../viz/timeline";
-import { usePlayer } from "../viz/usePlayer";
-import Stage from "../viz/Stage";
+import { ROUND_STOPS, SHA_TIMELINE } from "../viz/sha/timeline";
+import { usePlayer, useRestartOnChange } from "../viz/usePlayer";
+import StageFrame from "../viz/StageFrame";
 import NavBar from "../components/NavBar";
 import PlayerBar from "../components/PlayerBar";
 
@@ -14,21 +14,13 @@ const encoder = new TextEncoder();
 export default function Sha256Page({ onNavigate }) {
   const [message, setMessage] = useState("abc");
   const trace = useMemo(() => sha256Trace(encoder.encode(message)), [message]);
-  const player = usePlayer(TOTAL);
+  const player = usePlayer(SHA_TIMELINE.total);
   const { restart } = player;
-  const now = locate(player.time);
+  const now = SHA_TIMELINE.locate(player.time);
+  const View = now.scene.View;
 
-  const didMount = useRef(false);
-
-  // Replay from the start shortly after the user stops typing (skip initial mount)
-  useEffect(() => {
-    if (!didMount.current) {
-      didMount.current = true;
-      return;
-    }
-    const id = setTimeout(restart, 450);
-    return () => clearTimeout(id);
-  }, [message, restart]);
+  // Replay from the start shortly after the user stops typing
+  useRestartOnChange(restart, [message]);
 
   const onType = (e) => {
     const v = e.target.value;
@@ -52,12 +44,14 @@ export default function Sha256Page({ onNavigate }) {
       </header>
 
       <div className="stage">
-        <Stage trace={trace} now={now} />
+        <StageFrame now={now}>
+          <View trace={trace} p={now.p} local={now.local} />
+        </StageFrame>
       </div>
 
       <PlayerBar
         player={player}
-        scenes={SCENES}
+        scenes={SHA_TIMELINE.scenes}
         activeIndex={now.index}
         steps={{ name: "round", times: ROUND_STOPS }}
       />

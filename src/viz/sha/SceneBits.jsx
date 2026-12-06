@@ -1,6 +1,6 @@
-import { toBin8 } from "../crypto/sha256";
-import { Block } from "./Block";
-import { C, seg, lerp, easeOut } from "./util";
+import { toBin8 } from "../../crypto/sha256";
+import { Block } from "../Block";
+import { C, seg, lerp, easeOut } from "../util";
 
 // For each byte: which character it belongs to, and its place in that character.
 // Letters outside English (e.g. Arabic "م") take 2–4 bytes in UTF-8.

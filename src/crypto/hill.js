@@ -2,7 +2,7 @@
 // for step-by-step visualization: text→nums, matrix determinant/inverse,
 // matrix-vector multiplication, mod 26 reduction, and final cipher output.
 
-export const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+import { ALPHABET, gcd, mod, modInverse } from "./mod26";
 
 // Worked examples from the course lecture and the Hill cipher sheet (C = K·P mod 26).
 export const HILL_PRESETS = [
@@ -39,27 +39,6 @@ export const HILL_PRESETS = [
     sample: "PAYMOREMONEY", // → LNSHDLEWMTRW
   },
 ];
-
-export const mod = (x, m = 26) => ((x % m) + m) % m;
-
-export function gcd(a, b) {
-  let x = Math.abs(a);
-  let y = Math.abs(b);
-  while (y !== 0) {
-    const t = x % y;
-    x = y;
-    y = t;
-  }
-  return x;
-}
-
-export function modInverse(a, m = 26) {
-  const v = mod(a, m);
-  for (let x = 1; x < m; x++) {
-    if ((v * x) % m === 1) return x;
-  }
-  return null;
-}
 
 export function determinant(M) {
   const n = M.length;

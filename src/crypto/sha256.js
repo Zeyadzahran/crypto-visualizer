@@ -131,5 +131,4 @@ export function sha256Trace(bytes) {
 
 // ---------- formatting helpers ----------
 export const toHex32 = (x) => x.toString(16).padStart(8, "0");
-export const toBin32 = (x) => x.toString(2).padStart(32, "0");
 export const toBin8 = (x) => x.toString(2).padStart(8, "0");

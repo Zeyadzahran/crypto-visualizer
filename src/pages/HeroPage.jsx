@@ -1,4 +1,7 @@
-import { DesPreview, HillPreview, ScenePreview, ShaPreview } from "../components/LivePreviews";
+import DesPreview from "../components/previews/DesPreview";
+import HillPreview from "../components/previews/HillPreview";
+import ScenePreview from "../components/previews/ScenePreview";
+import ShaPreview from "../components/previews/ShaPreview";
 import { CIPHERS } from "../viz/ciphers";
 
 const ACCENTS = [

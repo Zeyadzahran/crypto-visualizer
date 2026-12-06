@@ -84,3 +84,17 @@ export function usePlayer(total) {
     toggleSpeed,
   };
 }
+
+// Replays from the start shortly after the inputs in `deps` stop changing
+// (skips the first render, which already plays from 0).
+export function useRestartOnChange(restart, deps) {
+  const didMount = useRef(false);
+  useEffect(() => {
+    if (!didMount.current) {
+      didMount.current = true;
+      return;
+    }
+    const id = setTimeout(restart, 450);
+    return () => clearTimeout(id);
+  }, [restart, ...deps]); // eslint-disable-line react-hooks/exhaustive-deps
+}

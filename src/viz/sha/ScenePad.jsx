@@ -1,4 +1,4 @@
-import { C, seg, easeOut } from "./util";
+import { C, seg, easeOut } from "../util";
 
 const CELL = 16;
 const STEP = 19;

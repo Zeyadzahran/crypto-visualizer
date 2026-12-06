@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { DES_PRESETS, asciiToBytes, bytesToAscii, desTrace, parseBlock64 } from "../crypto/des";
-import { DES_SCENES, DES_TOTAL, locateDes } from "../viz/des/desTimeline";
-import DesStage from "../viz/des/DesStage";
-import { usePlayer } from "../viz/usePlayer";
+import { DES_TIMELINE } from "../viz/des/timeline";
+import StageFrame from "../viz/StageFrame";
+import { usePlayer, useRestartOnChange } from "../viz/usePlayer";
 import NavBar from "../components/NavBar";
 import PlayerBar from "../components/PlayerBar";
 
@@ -18,19 +18,13 @@ export default function DesPage({ onNavigate }) {
     return desTrace(blockBytes, keyBytes, mode);
   }, [blockInput, keyInput, format, mode]);
 
-  const player = usePlayer(DES_TOTAL);
+  const player = usePlayer(DES_TIMELINE.total);
   const { restart } = player;
-  const now = locateDes(player.time);
+  const now = DES_TIMELINE.locate(player.time);
+  const View = now.scene.View;
 
-  const didMount = useRef(false);
-  useEffect(() => {
-    if (!didMount.current) {
-      didMount.current = true;
-      return;
-    }
-    const id = setTimeout(restart, 450);
-    return () => clearTimeout(id);
-  }, [blockInput, keyInput, format, mode, restart]);
+  // Replay from the start shortly after the user stops typing
+  useRestartOnChange(restart, [blockInput, keyInput, format, mode]);
 
   const maxLen = format === "hex" ? 16 : 8;
   const blockCount = format === "hex" ? blockInput.length : asciiToBytes(blockInput).length;
@@ -187,10 +181,12 @@ export default function DesPage({ onNavigate }) {
       </div>
 
       <div className="stage stage-compact">
-        <DesStage trace={trace} now={now} />
+        <StageFrame now={now}>
+          <View trace={trace} p={now.p} local={now.local} />
+        </StageFrame>
       </div>
 
-      <PlayerBar player={player} scenes={DES_SCENES} activeIndex={now.index} />
+      <PlayerBar player={player} scenes={DES_TIMELINE.scenes} activeIndex={now.index} />
 
       <div className="result">
         <span className="result-label">{mode === "decrypt" ? "plain hex" : "cipher hex"}</span>

@@ -1,4 +1,4 @@
-import { ALPHABET } from "../../crypto/hill";
+import { ALPHABET } from "../../crypto/mod26";
 import { C, appear, stepAt } from "../util";
 import { Arrow, Hint, Note, ProgressRows, Tile } from "../parts";
 
