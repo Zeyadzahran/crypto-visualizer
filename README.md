@@ -38,7 +38,7 @@ Full FIPS 46-3 64-bit Feistel block cipher (`src/crypto/des.js`) supporting **En
 
 ### Classical ciphers
 Playfair (`#/playfair`), Vigenère (`#/vigenere`), Monoalphabetic (`#/mono`), Vernam (`#/vernam`), Rail Fence (`#/railfence`), Row Transposition (`#/rowtrans`) and Affine (`#/affine`).
-These and AES all share one page (`src/pages/CipherPage.jsx`); each is an entry in `src/viz/ciphers.js`. Classical cipher logic is in `src/crypto/` (one file per cipher).
+Classical cipher logic is in `src/crypto/` (one file per cipher).
 Defaults use the lecture examples (Playfair MONARCHY, Vigenère DECEPTIVE, the monoalphabetic DKVQ… key, row transposition key `3421567`).
 The row transposition key lists the columns in the order they are read (`3421567` reads column 3 first), and a short last row is padded with X, Y, Z.
 Vernam XORs 5-bit letter codes (A=0 … Z=25), so its output is shown as bits.
@@ -47,8 +47,8 @@ Vernam XORs 5-bit letter codes (A=0 … Z=25), so its output is shown as bits.
 
 - `src/crypto/` — the algorithms, written by hand. Each returns a trace of every intermediate value.
 - `src/viz/` — the animated SVG scenes, one folder per algorithm (`sha/`, `des/`, `hill/`, `aes/`, `classic/`). Each scene is a pure function of the trace and its progress `p` (0 → 1). `sceneTimeline.js` turns a scene list into a playable timeline.
-- `src/pages/` — one page per algorithm, plus `CipherPage.jsx` shared by every entry in `src/viz/ciphers.js`.
-- `src/components/` — the nav bar, the player bar and the home page card previews.
+- `src/viz/ciphers.js` — one entry per algorithm (inputs, keys, presets, scenes). Every algorithm uses the same page, `src/pages/CipherPage.jsx`; `HeroPage.jsx` is the home page.
+- `src/components/` — the nav bar, the player bar, the Hill matrix editor and the home page card previews.
 
 ## Controls
 

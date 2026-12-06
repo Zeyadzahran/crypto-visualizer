@@ -1,21 +1,29 @@
-// One entry per cipher that uses the shared CipherPage. The page,
-// the router and the home page cards all read from this list, so adding a
-// cipher only needs a `*Trace` function (src/crypto/), its scenes, and an entry below.
+// One entry per algorithm. The page (CipherPage), the router and the home page
+// cards all read from this list, so adding an algorithm only needs a `*Trace`
+// function (src/crypto/), its scenes, and an entry below.
 //
-// Entry fields:
-//   group     – "modern" or "classical" (default) — where it shows on the home page
-//   maxChars  – message length limit, a number or (mode) → number
-//   cleanMessage – (raw, max, mode) → allowed message (default: letters A–Z only)
-//   placeholder  – (mode) → input placeholder text
-//   resultLabel  – (mode) → label for the output line under the player
-//   keys      – key inputs: { name, label, initial, clean(raw) → value, width }
-//   trace     – (message, keys, mode) → trace object
-//   scenes    – (trace) → [{ id, label, dur (ms), View }]
-//   modes     – false when encrypt/decrypt is the same operation (Vernam)
-//   swapInput – (optional) trace → output as input for the other mode, or null if it can't be typed there
-//   stages    – short labels for the home page card
-//   resultIn  – (optional, on the trace) input text to show in the result scene
-//   preview   – id of the scene that loops on the home page card
+// Entry fields (optional ones marked ?):
+//   group        – "modern" or "classical" (default) — where it shows on the home page
+//   title, sample – page title and the starting message
+//   maxChars     – message length limit, a number or (mode, keys) → number
+//   cleanMessage? – (raw, { max, mode, keys, prev }) → allowed message (default: letters A–Z)
+//   countLabel?  – (message, keys) → text of the counter next to the input (default "n/max")
+//   placeholder? – (mode, keys) → input placeholder text
+//   keys         – key inputs, each one of:
+//                    text box: { name, label, initial, clean(raw, { keys, prev }), width }
+//                    choices:  { name, label, initial, choices: [[value, label], …] }
+//                    custom:   { name, initial, Editor } — Editor gets { value, onChange, trace }
+//   onKeysChange? – (prevKeys, nextKeys, drafts) → { keys, drafts }, to rewrite inputs when a key changes
+//   presets?     – [{ id, label, message, keys }] buttons that load an example
+//   trace        – (message, keys, mode) → trace object (`error` set when the input can't be used)
+//   scenes       – (trace) → [{ id, label, dur (ms), View }]; View gets { trace, p, local, keys, dur }
+//   modes?       – false when there is no encrypt/decrypt (SHA-256, Vernam)
+//   swapInput?   – (trace, keys) → output as input for the other mode, or null if it can't be typed there
+//   steps?       – (timeline) → { name, times } for the player's ‹ / › step buttons
+//   resultLabel?, resultMeta? – (mode) → label and (trace) → extra text for the result line
+//   stages       – short labels for the home page card
+//   preview / Preview – id of the scene that loops on the home card, or a custom card component
+//   resultIn?    – (on the trace) input text to show in the result scene
 
 import { affineTrace } from "../crypto/affine";
 import { monoTrace } from "../crypto/mono";
@@ -24,6 +32,31 @@ import { railFenceTrace, rowTransTrace } from "../crypto/transposition";
 import { vernamTrace } from "../crypto/vernam";
 import { vigenereTrace } from "../crypto/vigenere";
 import { aesTrace, printable } from "../crypto/aes";
+import { sha256Trace } from "../crypto/sha256";
+import { DES_PRESETS, asciiToBytes, desTrace, formatBlock64, parseBlock64 } from "../crypto/des";
+import { HILL_PRESETS, hillTrace } from "../crypto/hill";
+import ShaPreview from "../components/previews/ShaPreview";
+import DesPreview from "../components/previews/DesPreview";
+import HillPreview from "../components/previews/HillPreview";
+import MatrixKeyEditor from "../components/MatrixKeyEditor";
+import SceneBits from "./sha/SceneBits";
+import ScenePad from "./sha/ScenePad";
+import SceneWords from "./sha/SceneWords";
+import SceneRounds from "./sha/SceneRounds";
+import SceneHash from "./sha/SceneHash";
+import { roundStart, wordStart } from "./sha/pacing";
+import SceneDesIP from "./des/SceneDesIP";
+import SceneDesKeys from "./des/SceneDesKeys";
+import SceneDesF from "./des/SceneDesF";
+import SceneDesRounds from "./des/SceneDesRounds";
+import SceneDesFinal from "./des/SceneDesFinal";
+import { desKeyStart, desRoundStart } from "./des/pacing";
+import SceneHillNums from "./hill/SceneHillNums";
+import SceneHillMatrix from "./hill/SceneHillMatrix";
+import SceneHillMultiply from "./hill/SceneHillMultiply";
+import SceneHillMod from "./hill/SceneHillMod";
+import SceneHillResult from "./hill/SceneHillResult";
+import { hillBlockStart } from "./hill/pacing";
 import SceneResult from "./classic/SceneResult";
 import { SceneAesState } from "./aes/SceneAesState";
 import { AES_KEYS_MS, SceneAesKeys } from "./aes/SceneAesKeys";
@@ -44,15 +77,94 @@ const result = (t) => ({ id: "result", label: dec(t) ? "plaintext" : "ciphertext
 const perLetter = (n) => Math.max(1, n) * stepMs(n);
 const ascii = (max) => (v) => v.replace(/[^\x20-\x7e]/g, "").slice(0, max);
 const isDecMode = (mode) => mode === "decrypt";
+const utf8 = (text) => new TextEncoder().encode(text);
+
+// SHA-256 keeps the message inside one 512-bit block: 55 bytes + 1 + 8 length bytes = 64
+const SHA_MAX_BYTES = 55;
+
+// DES block/key text: 16 hex digits, or up to 8 bytes of ascii (\xHH for other bytes)
+const desClean = (raw, format, prev) =>
+  format === "hex" ? raw.toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 16) : asciiToBytes(raw).length <= 8 ? raw : prev;
 
 export const CIPHERS = [
+  {
+    id: "sha256",
+    group: "modern",
+    title: "SHA-256",
+    sample: "abc",
+    modes: false,
+    maxChars: SHA_MAX_BYTES,
+    cleanMessage: (raw, { prev }) => (utf8(raw).length <= SHA_MAX_BYTES ? raw : prev),
+    countLabel: (msg) => `${utf8(msg).length}/${SHA_MAX_BYTES} bytes`,
+    placeholder: () => "type anything",
+    resultLabel: () => "hash",
+    keys: [],
+    trace: (msg) => {
+      const t = sha256Trace(utf8(msg));
+      return { ...t, mode: "encrypt", output: t.hash };
+    },
+    scenes: () => [
+      { id: "bits", label: "text → bits", dur: 3500, View: SceneBits },
+      { id: "pad", label: "pad to 512", dur: 4500, View: ScenePad },
+      { id: "words", label: "16 → 64 words", dur: wordStart(48) + 600, View: SceneWords },
+      { id: "rounds", label: "64 rounds", dur: roundStart(64) + 600, View: SceneRounds },
+      { id: "hash", label: "add → hash", dur: 4500, View: SceneHash },
+    ],
+    // pause on the end of each round (new a…h in place) so two rounds can be compared
+    steps: (tl) => {
+      const rounds = tl.scenes.find((s) => s.id === "rounds");
+      return { name: "round", times: Array.from({ length: 64 }, (_, r) => rounds.start + roundStart(r + 1) - 1) };
+    },
+    stages: ["bits", "pad 512", "64 words", "64 rounds", "hash"],
+    Preview: ShaPreview,
+  },
+  {
+    id: "des",
+    group: "modern",
+    title: "DES-64",
+    sample: DES_PRESETS[0].block,
+    maxChars: (mode, k) => (k.format === "hex" ? 16 : 8),
+    cleanMessage: (raw, { keys, prev }) => desClean(raw, keys.format, prev),
+    countLabel: (msg, k) => (k.format === "hex" ? `${msg.length}/16` : `${asciiToBytes(msg).length}/8 bytes`),
+    placeholder: (mode, k) => (k.format === "hex" ? "16 HEX DIGITS" : "8 BYTES, \\xHH FOR OTHERS"),
+    resultLabel: (mode) => (isDecMode(mode) ? "plain hex" : "cipher hex"),
+    resultMeta: (t) => `ascii: “${t.outputAscii}”`,
+    keys: [
+      { name: "format", label: "format", initial: DES_PRESETS[0].format, choices: [["hex", "hex (64b)"], ["ascii", "ascii (8B)"]] },
+      { name: "key", label: "key", initial: DES_PRESETS[0].key, clean: (raw, { keys, prev }) => desClean(raw, keys.format, prev), width: 200 },
+    ],
+    // switching hex ↔ ascii rewrites the block and key so they keep the same bytes
+    onKeysChange: (prev, next, drafts) => {
+      if (prev.format === next.format) return { keys: next, drafts };
+      const convert = (text) => formatBlock64(parseBlock64(text, prev.format), next.format);
+      return {
+        keys: { ...next, key: convert(prev.key) },
+        drafts: Object.fromEntries(Object.entries(drafts).map(([m, text]) => [m, convert(text)])),
+      };
+    },
+    presets: DES_PRESETS.map((p) => ({ id: p.id, label: p.label, message: p.block, keys: { format: p.format, key: p.key } })),
+    trace: (msg, k, mode) => {
+      const t = desTrace(parseBlock64(msg, k.format), parseBlock64(k.key, k.format), mode);
+      return { ...t, error: null, output: t.outputHex };
+    },
+    swapInput: (t, k) => formatBlock64(parseBlock64(t.outputHex, "hex"), k.format),
+    scenes: () => [
+      { id: "ip", label: "64-bit + IP", dur: 4600, View: SceneDesIP },
+      { id: "keys", label: "16 subkeys", dur: desKeyStart(16) + 500, View: SceneDesKeys },
+      { id: "fbox", label: "F-function", dur: 6200, View: SceneDesF },
+      { id: "rounds", label: "16 rounds", dur: desRoundStart(16) + 600, View: SceneDesRounds },
+      { id: "fp", label: "FP → hex", dur: 4600, View: SceneDesFinal },
+    ],
+    stages: ["IP", "16 keys", "F-box", "16 rounds", "FP"],
+    Preview: DesPreview,
+  },
   {
     id: "aes",
     group: "modern",
     title: "AES-128",
     sample: "Two One Nine Two",
     maxChars: (mode) => (isDecMode(mode) ? 32 : 16),
-    cleanMessage: (v, max, mode) => (isDecMode(mode) ? v.toUpperCase().replace(/[^0-9A-F]/g, "") : ascii(16)(v)).slice(0, max),
+    cleanMessage: (v, { max, mode }) => (isDecMode(mode) ? v.toUpperCase().replace(/[^0-9A-F]/g, "") : ascii(16)(v)).slice(0, max),
     placeholder: (mode) => (isDecMode(mode) ? "32 HEX DIGITS" : "UP TO 16 CHARACTERS"),
     resultLabel: (mode) => (isDecMode(mode) ? "plain" : "cipher hex"),
     keys: [{ name: "key", label: "key (16 chars)", initial: "Thats my Kung Fu", clean: ascii(16), width: 180 }],
@@ -69,6 +181,27 @@ export const CIPHERS = [
     ],
     stages: ["state", "key schedule", "sub · shift", "mix · key", "10 rounds"],
     preview: "round1",
+  },
+  {
+    id: "hill",
+    title: "HILL-26",
+    sample: HILL_PRESETS[0].sample,
+    maxChars: 12,
+    keys: [{ name: "matrix", initial: HILL_PRESETS[0].matrix, Editor: MatrixKeyEditor }],
+    presets: HILL_PRESETS.map((p) => ({ id: p.id, label: p.label, message: p.sample, keys: { matrix: p.matrix } })),
+    trace: (msg, k, mode) => hillTrace(msg, k.matrix, mode),
+    // the output can only be decrypted when K has an inverse mod 26
+    swapInput: (t) => (t.canRun && (dec(t) || t.invertible) ? t.output : null),
+    resultMeta: (t) => (t.padCount > 0 ? `(padded with ${t.padCount}× X)` : null),
+    scenes: (t) => [
+      { id: "nums", label: "text → nums", dur: 3600, View: SceneHillNums },
+      { id: "matrix", label: dec(t) ? "key inverse K⁻¹" : "key matrix K", dur: 4400, View: SceneHillMatrix },
+      { id: "multiply", label: dec(t) ? "K⁻¹ × C" : "K × P", dur: hillBlockStart(Math.max(1, t.blocks.length)) + 500, View: SceneHillMultiply },
+      { id: "mod", label: "mod 26", dur: 4500, View: SceneHillMod },
+      { id: "result", label: dec(t) ? "plaintext" : "ciphertext", dur: 4200, View: SceneHillResult },
+    ],
+    stages: ["numbers", "key K", "K × P", "mod 26", "cipher"],
+    Preview: HillPreview,
   },
   {
     id: "playfair",
@@ -165,6 +298,7 @@ export const CIPHERS = [
     // key = the order the columns are read in, e.g. 3421567 reads column 3 first
     keys: [{ name: "key", label: "key (column order)", initial: "3421567", clean: digits(9), width: 130 }],
     trace: (msg, k, mode) => rowTransTrace(msg, k.key, mode),
+    resultMeta: (t) => (t.padText ? `(padded with ${t.padText})` : null),
     scenes: (t) => [
       { id: "fill", label: dec(t) ? "fill columns in key order" : "write row by row", dur: perLetter(t.input.length) * 0.5 + 800, View: SceneGridFill },
       { id: "read", label: dec(t) ? "read row by row" : "read columns in key order", dur: perLetter(t.input.length) * 0.5 + 800, View: SceneGridRead },

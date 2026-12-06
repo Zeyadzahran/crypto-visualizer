@@ -187,7 +187,6 @@ body {
   color: var(--yellow);
 }
 
-
 /* ---------- title ---------- */
 .top { display: flex; align-items: center; gap: 14px 20px; margin-bottom: 16px; flex-wrap: wrap; }
 .top h1 {
@@ -216,33 +215,6 @@ body {
 .count {
   position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
   font-size: 13px; opacity: 0.5;
-}
-
-.des-inputs {
-  display: flex;
-  flex: 1 1 460px;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.des-inputs .input-wrap {
-  flex: 1 1 300px;
-}
-.input-labeled input {
-  font-size: 16px;
-  padding: 14px 54px 14px 84px;
-}
-.field-tag {
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--display);
-  font-size: 11px;
-  text-transform: uppercase;
-  background: var(--ink);
-  color: var(--card);
-  padding: 3px 7px;
-  pointer-events: none;
 }
 
 /* ---------- toolbar (Hill / DES controls) ---------- */
@@ -286,7 +258,6 @@ body {
 .pill.pill-accent { background: #c9d1ff; }
 .pill:disabled { opacity: 0.4; cursor: not-allowed; }
 
-.matrix-group { margin-left: auto; }
 .mini-matrix {
   display: grid;
   gap: 4px;
@@ -391,7 +362,6 @@ body {
 
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .matrix-group { margin-left: 0; }
 }
 
 @media (max-width: 640px) {

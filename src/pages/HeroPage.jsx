@@ -1,7 +1,4 @@
-import DesPreview from "../components/previews/DesPreview";
-import HillPreview from "../components/previews/HillPreview";
 import ScenePreview from "../components/previews/ScenePreview";
-import ShaPreview from "../components/previews/ShaPreview";
 import { CIPHERS } from "../viz/ciphers";
 
 const ACCENTS = [
@@ -10,29 +7,19 @@ const ACCENTS = [
   { "--accent": "var(--blue)", "--accent-ink": "#fff" },
 ];
 
-// Cards for ciphers that use the shared CipherPage, in one group
+// Cards for one group, in registry order. Most cards loop one of the algorithm's
+// own scenes; SHA-256, DES and Hill have a custom card animation (`Preview`).
 const cardsFor = (group) =>
   CIPHERS.filter((c) => (c.group ?? "classical") === group).map((c) => ({
     id: c.id,
     title: c.title,
     stages: c.stages,
-    Art: () => <ScenePreview cipher={c} />,
+    Art: c.Preview ?? (() => <ScenePreview cipher={c} />),
   }));
 
-const MODERN = [
-  { id: "sha256", title: "SHA-256", stages: ["bits", "pad 512", "64 words", "64 rounds", "hash"], Art: ShaPreview },
-  { id: "des", title: "DES-64", stages: ["IP", "16 keys", "F-box", "16 rounds", "FP"], Art: DesPreview },
-  ...cardsFor("modern"),
-];
-
-const CLASSICAL = [
-  { id: "hill", title: "HILL-26", stages: ["numbers", "key K", "K × P", "mod 26", "cipher"], Art: HillPreview },
-  ...cardsFor("classical"),
-];
-
 const SECTIONS = [
-  { title: "Modern", cards: MODERN },
-  { title: "Classical", cards: CLASSICAL },
+  { title: "Modern", cards: cardsFor("modern") },
+  { title: "Classical", cards: cardsFor("classical") },
 ];
 
 export default function HeroPage({ onNavigate }) {

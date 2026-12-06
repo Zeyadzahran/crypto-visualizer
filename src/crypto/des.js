@@ -221,6 +221,13 @@ export function bytesToAscii(bytes) {
   ).join("");
 }
 
+// 8 bytes → text in the given format ("hex" or "ascii" with \xHH escapes)
+export function formatBlock64(bytes, format) {
+  return format === "hex"
+    ? Array.from(bytes, (b) => b.toString(16).toUpperCase().padStart(2, "0")).join("")
+    : bytesToAscii(bytes);
+}
+
 export function parseBlock64(input, format = "hex") {
   const bytes = new Uint8Array(8);
   if (format === "hex") {
