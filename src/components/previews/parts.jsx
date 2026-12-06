@@ -1,4 +1,4 @@
-import { C } from "../../viz/util";
+import { C } from "../../scenes/util";
 import { pointOnPath } from "./live";
 
 export function PreviewSvg({ viewBox, children }) {

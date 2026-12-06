@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import HeroPage from "./pages/HeroPage";
 import CipherPage from "./pages/CipherPage";
-import { CIPHER_BY_ID } from "./viz/ciphers";
+import { CIPHER_BY_ID } from "./algorithms";
 
 const ROUTES = new Set(["home", ...Object.keys(CIPHER_BY_ID)]);
 
