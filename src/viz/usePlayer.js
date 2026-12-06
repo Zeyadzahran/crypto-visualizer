@@ -1,45 +1,83 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 // Plays a timeline from 0 to `total` ms using requestAnimationFrame.
 export function usePlayer(total) {
   const [time, setTime] = useState(0);
+  const [prevTotal, setPrevTotal] = useState(total);
   const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState(1);
+
+  if (prevTotal !== total) {
+    setPrevTotal(total);
+    if (time > total) setTime(total);
+  }
+
+  const clampedTime = Math.min(time, total);
+  const isPlaying = playing && clampedTime < total;
+
   const speedRef = useRef(speed);
+  const totalRef = useRef(total);
+  const isPlayingRef = useRef(isPlaying);
+  const timeRef = useRef(clampedTime);
+
   useEffect(() => {
     speedRef.current = speed;
   }, [speed]);
-
-  const isPlaying = playing && time < total;
+  useEffect(() => {
+    totalRef.current = total;
+  }, [total]);
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+  useEffect(() => {
+    timeRef.current = clampedTime;
+  }, [clampedTime]);
 
   useEffect(() => {
     if (!isPlaying) return;
     let raf;
-    let last = performance.now();
+    let last = null;
     const tick = (now) => {
-      const dt = now - last;
+      const dt = last === null ? 0 : Math.max(0, Math.min(now - last, 100));
       last = now;
-      setTime((t) => Math.min(total, t + dt * speedRef.current));
+      setTime((t) => Math.max(0, Math.min(totalRef.current, t + dt * speedRef.current)));
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [isPlaying, total]);
+  }, [isPlaying]);
+
+  const seek = useCallback((t) => {
+    setTime(Math.max(0, Math.min(totalRef.current, t)));
+  }, []);
+
+  const restart = useCallback(() => {
+    setTime(0);
+    setPlaying(true);
+  }, []);
+
+  const toggle = useCallback(() => {
+    if (isPlayingRef.current) {
+      setPlaying(false);
+      return;
+    }
+    if (timeRef.current >= totalRef.current) {
+      setTime(0);
+    }
+    setPlaying(true);
+  }, []);
+
+  const toggleSpeed = useCallback(() => {
+    setSpeed((s) => (s === 1 ? 2 : s === 2 ? 0.5 : 1));
+  }, []);
 
   return {
-    time,
+    time: clampedTime,
     isPlaying,
     speed,
-    seek: (t) => setTime(Math.max(0, Math.min(total, t))),
-    restart: () => {
-      setTime(0);
-      setPlaying(true);
-    },
-    toggle: () => {
-      if (isPlaying) return setPlaying(false);
-      if (time >= total) setTime(0);
-      setPlaying(true);
-    },
-    toggleSpeed: () => setSpeed((s) => (s === 1 ? 2 : s === 2 ? 0.5 : 1)),
+    seek,
+    restart,
+    toggle,
+    toggleSpeed,
   };
 }
