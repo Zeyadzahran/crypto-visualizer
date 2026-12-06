@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-import { initialKeys } from "../../viz/ciphers";
+import { initialKeys } from "../../algorithms";
 import { useLiveSeconds } from "./live";
 
 // Home card preview for a classical cipher: loops one of its real stage scenes
-// (picked in ciphers.js) on the cipher's sample message. The viewBox trims the
+// (picked by `preview` in its cipher.js) on the cipher's sample message. The viewBox trims the
 // stage edges and matches the other cards' 1.4 : 1 shape.
 export default function ScenePreview({ cipher }) {
   const sec = useLiveSeconds();
