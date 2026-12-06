@@ -136,7 +136,7 @@ export default function CipherPage({ cipher, onNavigate }) {
         </svg>
       </div>
 
-      <PlayerBar player={player} scenes={timeline.scenes} total={timeline.total} activeIndex={now.index} />
+      <PlayerBar player={player} scenes={timeline.scenes} activeIndex={now.index} />
 
       <div className="result">
         <span className="result-label">{cipher.resultLabel?.(mode) ?? (isDec ? "plain" : "cipher")}</span>

@@ -190,7 +190,7 @@ export default function DesPage({ onNavigate }) {
         <DesStage trace={trace} now={now} />
       </div>
 
-      <PlayerBar player={player} scenes={DES_SCENES} total={DES_TOTAL} activeIndex={now.index} />
+      <PlayerBar player={player} scenes={DES_SCENES} activeIndex={now.index} />
 
       <div className="result">
         <span className="result-label">{mode === "decrypt" ? "plain hex" : "cipher hex"}</span>

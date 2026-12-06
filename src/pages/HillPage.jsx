@@ -177,7 +177,7 @@ export default function HillPage({ onNavigate }) {
         <HillStage trace={trace} now={now} />
       </div>
 
-      <PlayerBar player={player} scenes={timeline.scenes} total={timeline.total} activeIndex={now.index} />
+      <PlayerBar player={player} scenes={timeline.scenes} activeIndex={now.index} />
 
       <div className="result">
         <span className="result-label">{mode === "decrypt" ? "plain" : "cipher"}</span>

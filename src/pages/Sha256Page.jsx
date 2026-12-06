@@ -58,7 +58,6 @@ export default function Sha256Page({ onNavigate }) {
       <PlayerBar
         player={player}
         scenes={SCENES}
-        total={TOTAL}
         activeIndex={now.index}
         steps={{ name: "round", times: ROUND_STOPS }}
       />
