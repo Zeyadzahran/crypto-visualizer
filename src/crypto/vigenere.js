@@ -1,5 +1,4 @@
-import { mod } from "../mod26";
-import { onlyLetters, toChar, toNum } from "./letters";
+import { mod, onlyLetters, toChar, toNum } from "./mod26";
 
 // Vigenère: shift each letter by the matching key letter
 

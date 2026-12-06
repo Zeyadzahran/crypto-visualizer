@@ -1,4 +1,4 @@
-import { onlyLetters } from "./letters";
+import { onlyLetters } from "./mod26";
 
 // Transposition ciphers
 // Both are described as a grid of cells plus two orders:

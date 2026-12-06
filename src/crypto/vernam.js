@@ -1,4 +1,4 @@
-import { onlyLetters, toNum } from "./letters";
+import { onlyLetters, toNum } from "./mod26";
 
 // Vernam: XOR each letter's 5-bit code (A=0 … Z=25) with the key's
 

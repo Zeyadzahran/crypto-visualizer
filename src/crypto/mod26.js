@@ -1,4 +1,7 @@
 // Letter ↔ number arithmetic shared by the classical ciphers and Hill (A = 0 … Z = 25).
+// The classical cipher files (affine.js, mono.js, …) each export a `*Trace` function that
+// returns every intermediate value the visualizer needs, plus `input`, `output`, `mode`
+// and `error` (a message string when the key can't be used, otherwise null).
 
 export const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
@@ -24,3 +27,8 @@ export function modInverse(a, m = 26) {
   }
   return null;
 }
+
+// Keep only A–Z, uppercased: "Hi there!" → "HITHERE"
+export const onlyLetters = (s) => s.toUpperCase().replace(/[^A-Z]/g, "");
+export const toNum = (ch) => ch.charCodeAt(0) - 65;
+export const toChar = (n) => ALPHABET[mod(n)];

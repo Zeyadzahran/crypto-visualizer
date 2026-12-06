@@ -1,5 +1,4 @@
-import { ALPHABET, mod, modInverse } from "../mod26";
-import { onlyLetters, toChar, toNum } from "./letters";
+import { ALPHABET, mod, modInverse, onlyLetters, toChar, toNum } from "./mod26";
 
 // Affine: E(x) = (a·x + b) mod 26, D(y) = a⁻¹·(y − b) mod 26
 

@@ -1,5 +1,4 @@
-import { ALPHABET } from "../mod26";
-import { onlyLetters } from "./letters";
+import { ALPHABET, onlyLetters } from "./mod26";
 
 // Playfair: 5×5 keyword grid, encrypt letter pairs
 

@@ -1,5 +1,4 @@
-import { ALPHABET } from "../mod26";
-import { onlyLetters, toNum } from "./letters";
+import { ALPHABET, onlyLetters, toNum } from "./mod26";
 
 // Monoalphabetic: the key is a permutation of the alphabet
 
