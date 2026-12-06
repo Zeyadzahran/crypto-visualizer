@@ -46,9 +46,9 @@ Vernam XORs 5-bit letter codes (A=0 … Z=25), so its output is shown as bits.
 ## Code layout
 
 - `src/algorithms/<name>/` — one self-contained folder per algorithm: the hand-written math (`<name>.js`, returns a trace of every intermediate value), its animated SVG scenes (`Scene*.jsx`, each a pure function of the trace and its progress `p` from 0 to 1), and its entry (`cipher.js`: inputs, keys, presets, scene list). `index.js` lists all entries.
-- `src/scenes/` — shared scene building blocks, the timeline (`sceneTimeline.js`) and the player hook.
+- `src/scenes/` — scene helpers: animation math and colors (`util.js`), the timeline (`sceneTimeline.js`) and the player hook.
 - `src/pages/` — `CipherPage.jsx` is the one page every algorithm uses; `HeroPage.jsx` is the home page.
-- `src/components/` — the player bar and the shared parts of the home card previews.
+- `src/components/` — shared components: the player bar, the stage frame, the scene building blocks (`parts.jsx`, `Block.jsx`), the closing result scene of the classical ciphers, and the home card previews.
 
 ## Controls
 

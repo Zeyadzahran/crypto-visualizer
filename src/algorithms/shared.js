@@ -1,4 +1,4 @@
-import SceneResult from "../scenes/SceneResult";
+import SceneResult from "../components/SceneResult";
 import { stepMs } from "../scenes/util";
 
 // Small helpers shared by the cipher entries (*/cipher.js).

@@ -1,4 +1,4 @@
-import { Arrow, Note, ProgressRows } from "../../scenes/parts";
+import { Arrow, Note, ProgressRows } from "../../components/parts";
 import { C, appear, stepAt } from "../../scenes/util";
 import AlphabetRows from "./AlphabetRows";
 import { colX } from "./layout";

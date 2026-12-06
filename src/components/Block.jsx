@@ -1,4 +1,4 @@
-import { C } from "./util";
+import { C } from "../scenes/util";
 
 // A box with a thick outline and a hard offset shadow.
 export function Block({ x, y, w, h, fill = C.card, shadow = 5, stroke = C.ink, sw = 2.5, opacity = 1 }) {

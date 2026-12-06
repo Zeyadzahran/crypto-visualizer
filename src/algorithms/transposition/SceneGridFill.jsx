@@ -1,4 +1,4 @@
-import { Note, Tile } from "../../scenes/parts";
+import { Note, Tile } from "../../components/parts";
 import { C, appear, lerp, seg } from "../../scenes/util";
 import { KeyHeader, Slots } from "./GridParts";
 import { ROW_IN, layout } from "./layout";

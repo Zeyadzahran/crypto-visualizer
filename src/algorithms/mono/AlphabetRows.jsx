@@ -1,5 +1,5 @@
 import { ALPHABET } from "../mod26";
-import { Tile } from "../../scenes/parts";
+import { Tile } from "../../components/parts";
 import { C } from "../../scenes/util";
 import { CW, X0, colX } from "./layout";
 

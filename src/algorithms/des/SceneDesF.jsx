@@ -1,5 +1,5 @@
 import { bitsToHex } from "./des";
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, easeOut } from "../../scenes/util";
 
 // Scene 3: Inside DES's F-function (shown on Round 1):

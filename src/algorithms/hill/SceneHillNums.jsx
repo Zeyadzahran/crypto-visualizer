@@ -1,4 +1,4 @@
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, lerp, easeOut } from "../../scenes/util";
 
 // Scene 1: letters map to 0..25 (A=0 .. Z=25), pad with X if needed,

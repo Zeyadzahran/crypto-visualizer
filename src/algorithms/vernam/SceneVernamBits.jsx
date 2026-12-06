@@ -1,4 +1,4 @@
-import { Hint, Note, Tile } from "../../scenes/parts";
+import { Hint, Note, Tile } from "../../components/parts";
 import { C, appear, rowLayout } from "../../scenes/util";
 
 // Vernam scene 1: every letter (and key letter) becomes 5 bits.

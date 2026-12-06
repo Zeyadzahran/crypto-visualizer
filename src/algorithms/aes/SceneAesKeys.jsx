@@ -1,5 +1,5 @@
 import { hex2 } from "./aes";
-import { Arrow, Hint } from "../../scenes/parts";
+import { Arrow, Hint } from "../../components/parts";
 import { C, appear } from "../../scenes/util";
 import { wordAt } from "./pacing";
 

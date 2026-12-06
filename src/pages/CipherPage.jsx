@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { initialKeys } from "../algorithms";
-import { Note } from "../scenes/parts";
+import { Note } from "../components/parts";
 import { buildTimeline } from "../scenes/sceneTimeline";
 import { usePlayer, useRestartOnChange } from "../scenes/usePlayer";
-import StageFrame from "../scenes/StageFrame";
+import StageFrame from "../components/StageFrame";
 import PlayerBar from "../components/PlayerBar";
 
 const lettersOnly = (raw, { max }) => raw.toUpperCase().replace(/[^A-Z]/g, "").slice(0, max);

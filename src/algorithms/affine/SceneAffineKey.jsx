@@ -1,5 +1,5 @@
 import { ALPHABET } from "../mod26";
-import { Arrow, Hint, Tile } from "../../scenes/parts";
+import { Arrow, Hint, Tile } from "../../components/parts";
 import { C, appear } from "../../scenes/util";
 
 // Affine scene 1: the key (a, b), why a needs an inverse, and the full

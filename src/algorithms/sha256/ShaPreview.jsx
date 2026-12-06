@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { sha256Trace, toHex32 } from "./sha256";
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C } from "../../scenes/util";
 import { sampleWord, useLiveSeconds } from "../../components/previews/live";
 import { PreviewSvg } from "../../components/previews/parts";

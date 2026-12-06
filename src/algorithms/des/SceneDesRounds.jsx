@@ -1,4 +1,4 @@
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, lerp, clamp, easeOut, easeInOut } from "../../scenes/util";
 import { desRoundStart, desRoundDuration } from "./pacing";
 

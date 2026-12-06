@@ -1,4 +1,4 @@
-import { Hint, Note, Tile } from "../../scenes/parts";
+import { Hint, Note, Tile } from "../../components/parts";
 import { C, appear, rowLayout } from "../../scenes/util";
 
 // Playfair scene 2: split the message into letter pairs.

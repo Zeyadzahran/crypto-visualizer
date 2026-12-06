@@ -1,5 +1,5 @@
 import { IP, bitsToHex } from "./des";
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, lerp, easeOut } from "../../scenes/util";
 
 const CELL = 28;

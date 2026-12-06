@@ -1,4 +1,4 @@
-import { Arrow, Hint, Note, Tile } from "../../scenes/parts";
+import { Arrow, Hint, Note, Tile } from "../../components/parts";
 import { C, appear, rowLayout } from "../../scenes/util";
 
 // Vernam scene 3: XOR the ciphertext with the same key again → the message comes back.

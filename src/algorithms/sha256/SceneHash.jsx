@@ -1,5 +1,5 @@
 import { toHex32 } from "./sha256";
-import { Block } from "../../scenes/Block";
+import { Block } from "../../components/Block";
 import { C, seg, lerp, easeOut, easeInOut } from "../../scenes/util";
 
 const NAMES = ["a", "b", "c", "d", "e", "f", "g", "h"];
