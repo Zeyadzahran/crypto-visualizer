@@ -196,6 +196,35 @@ export function bitsToBinStr(bits) {
   return bits.join("");
 }
 
+// ASCII text → bytes. Unprintable bytes are written as \xHH escapes (e.g. "\x01#Eg"),
+// so any 8-byte block can be shown and typed as text.
+export function asciiToBytes(text) {
+  const out = [];
+  for (let i = 0; i < text.length; ) {
+    const esc = /^\\x([0-9a-fA-F]{2})/.exec(text.slice(i));
+    if (esc) {
+      out.push(parseInt(esc[1], 16));
+      i += 4;
+    } else {
+      const cp = text.codePointAt(i);
+      const ch = String.fromCodePoint(cp);
+      out.push(...new TextEncoder().encode(ch));
+      i += ch.length;
+    }
+  }
+  return out;
+}
+
+// Bytes → ASCII text with \xHH escapes for unprintable bytes and "\". Trailing zero bytes
+// are dropped because asciiToBytes pads with zeros anyway.
+export function bytesToAscii(bytes) {
+  let end = bytes.length;
+  while (end > 0 && bytes[end - 1] === 0) end--;
+  return Array.from(bytes.slice(0, end), (b) =>
+    b >= 32 && b <= 126 && b !== 92 ? String.fromCharCode(b) : `\\x${b.toString(16).toUpperCase().padStart(2, "0")}`,
+  ).join("");
+}
+
 export function parseBlock64(input, format = "hex") {
   const bytes = new Uint8Array(8);
   if (format === "hex") {
@@ -204,7 +233,7 @@ export function parseBlock64(input, format = "hex") {
       bytes[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
     }
   } else {
-    const enc = new TextEncoder().encode(input);
+    const enc = asciiToBytes(input);
     for (let i = 0; i < 8; i++) {
       bytes[i] = i < enc.length ? enc[i] : 0;
     }

@@ -67,6 +67,8 @@ export function usePlayer(total) {
     setPlaying(true);
   }, []);
 
+  const pause = useCallback(() => setPlaying(false), []);
+
   const toggleSpeed = useCallback(() => {
     setSpeed((s) => (s === 1 ? 2 : s === 2 ? 0.5 : 1));
   }, []);
@@ -78,6 +80,7 @@ export function usePlayer(total) {
     seek,
     restart,
     toggle,
+    pause,
     toggleSpeed,
   };
 }

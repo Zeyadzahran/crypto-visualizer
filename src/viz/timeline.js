@@ -45,3 +45,8 @@ export function locate(time) {
   const local = Math.min(time - scene.start, scene.dur);
   return { index: i, scene, local, p: local / scene.dur };
 }
+
+// Times where each of the 64 rounds has just finished (new a…h are in place).
+// The player's "round" buttons pause on these so two rounds can be compared.
+const roundsScene = SCENES.find((s) => s.id === "rounds");
+export const ROUND_STOPS = Array.from({ length: 64 }, (_, r) => roundsScene.start + roundStart(r + 1) - 1);

@@ -4,37 +4,39 @@
 
 export const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
+// Worked examples from the course lecture and the Hill cipher sheet (C = K·P mod 26).
 export const HILL_PRESETS = [
   {
-    id: "2x2-classic",
-    label: "2×2 classic",
+    id: "2x2-sheet",
+    label: "2×2 sheet",
     n: 2,
     matrix: [
-      [3, 3],
-      [2, 5],
+      [2, 3],
+      [3, 6],
     ],
-    sample: "HELP",
+    sample: "ATTACK", // → FKMFIO
   },
   {
-    id: "2x2-hill",
-    label: "2×2 HILL",
-    n: 2,
-    matrix: [
-      [7, 8],
-      [11, 11],
-    ],
-    sample: "SHORT",
-  },
-  {
-    id: "3x3-wiki",
-    label: "3×3 GYBNQKURP",
+    id: "3x3-ciphering",
+    label: "3×3 CIPHERING",
     n: 3,
     matrix: [
-      [6, 24, 1],
-      [13, 16, 10],
-      [20, 17, 15],
+      [2, 8, 15],
+      [7, 4, 17],
+      [8, 13, 6],
     ],
-    sample: "ACTNOW",
+    sample: "SAFEMESSAGES", // → HDSIOEYQOCAA
+  },
+  {
+    id: "3x3-lecture",
+    label: "3×3 lecture",
+    n: 3,
+    matrix: [
+      [17, 17, 5],
+      [21, 18, 21],
+      [2, 2, 19],
+    ],
+    sample: "PAYMOREMONEY", // → LNSHDLEWMTRW
   },
 ];
 

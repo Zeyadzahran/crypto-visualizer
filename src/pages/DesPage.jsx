@@ -1,23 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { DES_PRESETS, desTrace, parseBlock64 } from "../crypto/des";
+import { DES_PRESETS, asciiToBytes, bytesToAscii, desTrace, parseBlock64 } from "../crypto/des";
 import { DES_SCENES, DES_TOTAL, locateDes } from "../viz/des/desTimeline";
 import DesStage from "../viz/des/DesStage";
 import { usePlayer } from "../viz/usePlayer";
 import NavBar from "../components/NavBar";
 import PlayerBar from "../components/PlayerBar";
-
-const encoder = new TextEncoder();
-
-// Convert 8 bytes back to printable ASCII if possible (trimming trailing NUL pads)
-function bytesToPrintableAscii(bytes) {
-  let end = bytes.length;
-  while (end > 0 && bytes[end - 1] === 0) end--;
-  if (end === 0) return "";
-  for (let i = 0; i < end; i++) {
-    if (bytes[i] < 32 || bytes[i] > 126) return null;
-  }
-  return String.fromCharCode(...bytes.slice(0, end));
-}
 
 export default function DesPage({ onNavigate }) {
   const [format, setFormat] = useState(DES_PRESETS[0].format);
@@ -46,14 +33,14 @@ export default function DesPage({ onNavigate }) {
   }, [blockInput, keyInput, format, mode, restart]);
 
   const maxLen = format === "hex" ? 16 : 8;
-  const blockCount = format === "hex" ? blockInput.length : encoder.encode(blockInput).length;
-  const keyCount = format === "hex" ? keyInput.length : encoder.encode(keyInput).length;
+  const blockCount = format === "hex" ? blockInput.length : asciiToBytes(blockInput).length;
+  const keyCount = format === "hex" ? keyInput.length : asciiToBytes(keyInput).length;
 
   const onBlockChange = (e) => {
     const raw = e.target.value;
     if (format === "hex") {
       setBlockInput(raw.toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 16));
-    } else if (encoder.encode(raw).length <= 8) {
+    } else if (asciiToBytes(raw).length <= 8) {
       setBlockInput(raw);
     }
   };
@@ -62,21 +49,20 @@ export default function DesPage({ onNavigate }) {
     const raw = e.target.value;
     if (format === "hex") {
       setKeyInput(raw.toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 16));
-    } else if (encoder.encode(raw).length <= 8) {
+    } else if (asciiToBytes(raw).length <= 8) {
       setKeyInput(raw);
     }
   };
 
+  // Same bytes, shown the other way (unprintable bytes become \xHH in ascii)
   const switchFormat = (nextFmt) => {
     if (nextFmt === format) return;
     if (nextFmt === "hex") {
       setBlockInput(trace.inputHex);
       setKeyInput(trace.keyHex);
     } else {
-      const asciiBlock = bytesToPrintableAscii(trace.inputBytes);
-      const asciiKey = bytesToPrintableAscii(trace.keyBytes);
-      setBlockInput(asciiBlock !== null && asciiBlock.length > 0 ? asciiBlock : "CRYPTO!!");
-      setKeyInput(asciiKey !== null && asciiKey.length > 0 ? asciiKey : "SECRET88");
+      setBlockInput(bytesToAscii(trace.inputBytes));
+      setKeyInput(bytesToAscii(trace.keyBytes));
     }
     setFormat(nextFmt);
   };
@@ -97,20 +83,19 @@ export default function DesPage({ onNavigate }) {
 
   return (
     <div className="page">
-      <NavBar current="des" onNavigate={onNavigate} />
+      <NavBar onNavigate={onNavigate} />
 
       <header className="top">
         <h1>
           DES<span className="dash">-</span>64
         </h1>
-        <span className="sticker sticker-blue">x-ray</span>
         <div className="des-inputs">
           <div className="input-wrap input-labeled">
             <span className="field-tag">{mode === "decrypt" ? "cipher" : "block"}</span>
             <input
               value={blockInput}
               onChange={onBlockChange}
-              placeholder={format === "hex" ? "16 HEX CHARS" : "8 BYTES"}
+              placeholder={format === "hex" ? "16 HEX CHARS" : "8 BYTES, \\xHH FOR OTHERS"}
               spellCheck={false}
               autoFocus
             />
@@ -123,7 +108,7 @@ export default function DesPage({ onNavigate }) {
             <input
               value={keyInput}
               onChange={onKeyChange}
-              placeholder={format === "hex" ? "16 HEX CHARS" : "8 BYTES"}
+              placeholder={format === "hex" ? "16 HEX CHARS" : "8 BYTES, \\xHH FOR OTHERS"}
               spellCheck={false}
             />
             <span className="count">

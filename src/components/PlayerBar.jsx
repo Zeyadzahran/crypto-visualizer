@@ -1,7 +1,17 @@
 import { useEffect } from "react";
 
-export default function PlayerBar({ player, scenes, total, activeIndex }) {
+// `steps` (optional): { name, times } — adds ‹ / › buttons that pause on the
+// previous / next time in `times` (e.g. the end of each SHA-256 round).
+export default function PlayerBar({ player, scenes, total, activeIndex, steps }) {
   const { toggle } = player;
+
+  const stepTo = (dir) => {
+    const t = player.time;
+    const target = dir < 0 ? steps.times.findLast((x) => x < t - 1) : steps.times.find((x) => x > t + 1);
+    if (target === undefined) return;
+    player.pause();
+    player.seek(target);
+  };
 
   // Space = play / pause (works after scrubbing range input; ignores text inputs & buttons)
   useEffect(() => {
@@ -40,6 +50,16 @@ export default function PlayerBar({ player, scenes, total, activeIndex }) {
       <button type="button" className="ctl speed" onClick={player.toggleSpeed} aria-label="Speed">
         {player.speed}×
       </button>
+      {steps && (
+        <>
+          <button type="button" className="ctl step" onClick={() => stepTo(-1)} aria-label={`Previous ${steps.name}`}>
+            ‹ {steps.name}
+          </button>
+          <button type="button" className="ctl step" onClick={() => stepTo(1)} aria-label={`Next ${steps.name}`}>
+            {steps.name} ›
+          </button>
+        </>
+      )}
 
       <div className="track">
         <div className="track-fill" style={{ width: `${(player.time / total) * 100}%` }} />

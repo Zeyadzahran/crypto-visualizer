@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { sha256Trace } from "../crypto/sha256";
-import { SCENES, TOTAL, locate } from "../viz/timeline";
+import { ROUND_STOPS, SCENES, TOTAL, locate } from "../viz/timeline";
 import { usePlayer } from "../viz/usePlayer";
 import Stage from "../viz/Stage";
 import NavBar from "../components/NavBar";
@@ -37,17 +37,16 @@ export default function Sha256Page({ onNavigate }) {
 
   return (
     <div className="page">
-      <NavBar current="sha256" onNavigate={onNavigate} />
+      <NavBar onNavigate={onNavigate} />
 
       <header className="top">
         <h1>
           SHA<span className="dash">-</span>256
         </h1>
-        <span className="sticker">x-ray</span>
         <div className="input-wrap">
           <input value={message} onChange={onType} placeholder="type anything" spellCheck={false} autoFocus />
           <span className="count">
-            {encoder.encode(message).length}/{MAX_BYTES}
+            {encoder.encode(message).length}/{MAX_BYTES} bytes
           </span>
         </div>
       </header>
@@ -56,7 +55,13 @@ export default function Sha256Page({ onNavigate }) {
         <Stage trace={trace} now={now} />
       </div>
 
-      <PlayerBar player={player} scenes={SCENES} total={TOTAL} activeIndex={now.index} />
+      <PlayerBar
+        player={player}
+        scenes={SCENES}
+        total={TOTAL}
+        activeIndex={now.index}
+        steps={{ name: "round", times: ROUND_STOPS }}
+      />
 
       <div className="result">
         <span className="result-label">hash</span>

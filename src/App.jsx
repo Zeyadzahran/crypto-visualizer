@@ -3,8 +3,10 @@ import HeroPage from "./pages/HeroPage";
 import Sha256Page from "./pages/Sha256Page";
 import HillPage from "./pages/HillPage";
 import DesPage from "./pages/DesPage";
+import CipherPage from "./pages/CipherPage";
+import { CIPHER_BY_ID } from "./viz/ciphers";
 
-const ROUTES = new Set(["home", "sha256", "hill", "des"]);
+const ROUTES = new Set(["home", "sha256", "hill", "des", ...Object.keys(CIPHER_BY_ID)]);
 
 function readRoute() {
   const clean = window.location.hash.replace(/^#\/?/, "").toLowerCase();
@@ -33,5 +35,6 @@ export default function App() {
   if (route === "sha256") return <Sha256Page onNavigate={navigate} />;
   if (route === "hill") return <HillPage onNavigate={navigate} />;
   if (route === "des") return <DesPage onNavigate={navigate} />;
+  if (CIPHER_BY_ID[route]) return <CipherPage key={route} cipher={CIPHER_BY_ID[route]} onNavigate={navigate} />;
   return <HeroPage onNavigate={navigate} />;
 }

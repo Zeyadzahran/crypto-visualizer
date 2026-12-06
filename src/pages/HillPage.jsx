@@ -76,13 +76,12 @@ export default function HillPage({ onNavigate }) {
 
   return (
     <div className="page">
-      <NavBar current="hill" onNavigate={onNavigate} />
+      <NavBar onNavigate={onNavigate} />
 
       <header className="top">
         <h1>
           HILL<span className="dash">-</span>26
         </h1>
-        <span className="sticker sticker-red">x-ray</span>
         <div className="input-wrap">
           <input
             value={message}
