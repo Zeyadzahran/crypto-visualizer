@@ -1,6 +1,6 @@
-import { toHex32 } from "../crypto/sha256";
-import { Block } from "./Block";
-import { C, seg, lerp, easeOut, easeInOut } from "./util";
+import { toHex32 } from "../../crypto/sha256";
+import { Block } from "../Block";
+import { C, seg, lerp, easeOut, easeInOut } from "../util";
 
 const NAMES = ["a", "b", "c", "d", "e", "f", "g", "h"];
 const BW = 104;

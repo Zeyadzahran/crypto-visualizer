@@ -1,7 +1,21 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { barLayout } from "../viz/sceneTimeline";
 
-export default function PlayerBar({ player, scenes, total, activeIndex }) {
+// `steps` (optional): { name, times } — adds ‹ / › buttons that pause on the
+// previous / next time in `times` (e.g. the end of each SHA-256 round).
+export default function PlayerBar({ player, scenes, activeIndex, steps }) {
   const { toggle } = player;
+
+  // Short scenes get extra room for their labels, so the bar is not linear in time
+  const { segments, toPos, toTime } = useMemo(() => barLayout(scenes), [scenes]);
+
+  const stepTo = (dir) => {
+    const t = player.time;
+    const target = dir < 0 ? steps.times.findLast((x) => x < t - 1) : steps.times.find((x) => x > t + 1);
+    if (target === undefined) return;
+    player.pause();
+    player.seek(target);
+  };
 
   // Space = play / pause (works after scrubbing range input; ignores text inputs & buttons)
   useEffect(() => {
@@ -40,14 +54,24 @@ export default function PlayerBar({ player, scenes, total, activeIndex }) {
       <button type="button" className="ctl speed" onClick={player.toggleSpeed} aria-label="Speed">
         {player.speed}×
       </button>
+      {steps && (
+        <>
+          <button type="button" className="ctl step" onClick={() => stepTo(-1)} aria-label={`Previous ${steps.name}`}>
+            ‹ {steps.name}
+          </button>
+          <button type="button" className="ctl step" onClick={() => stepTo(1)} aria-label={`Next ${steps.name}`}>
+            {steps.name} ›
+          </button>
+        </>
+      )}
 
       <div className="track">
-        <div className="track-fill" style={{ width: `${(player.time / total) * 100}%` }} />
+        <div className="track-fill" style={{ width: `${toPos(player.time) * 100}%` }} />
         {scenes.map((s, i) => (
           <div
             key={s.id}
             className={`track-seg ${i === activeIndex ? "on" : ""}`}
-            style={{ flexGrow: s.dur }}
+            style={{ flexGrow: segments[i].w }}
           >
             <span>{s.label}</span>
           </div>
@@ -55,9 +79,10 @@ export default function PlayerBar({ player, scenes, total, activeIndex }) {
         <input
           type="range"
           min={0}
-          max={total}
-          value={player.time}
-          onChange={(e) => player.seek(Number(e.target.value))}
+          max={1}
+          step="any"
+          value={toPos(player.time)}
+          onChange={(e) => player.seek(toTime(Number(e.target.value)))}
           aria-label="Timeline"
         />
       </div>

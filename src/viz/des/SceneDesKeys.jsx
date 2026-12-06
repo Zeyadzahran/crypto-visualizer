@@ -1,7 +1,7 @@
 import { bitsToHex } from "../../crypto/des";
 import { Block } from "../Block";
 import { C, seg, lerp, clamp, easeOut, easeInOut } from "../util";
-import { DES_KEYS_INTRO_MS, desKeyStart, desKeyDuration } from "./desTimeline";
+import { DES_KEYS_INTRO_MS, desKeyStart, desKeyDuration } from "./pacing";
 
 // Left: 16 subkeys grid (2 cols x 8 rows)
 const SW = 212;

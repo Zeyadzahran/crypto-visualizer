@@ -1,11 +1,27 @@
-import { toBin8 } from "../crypto/sha256";
-import { Block } from "./Block";
-import { C, seg, lerp, easeOut } from "./util";
+import { toBin8 } from "../../crypto/sha256";
+import { Block } from "../Block";
+import { C, seg, lerp, easeOut } from "../util";
+
+// For each byte: which character it belongs to, and its place in that character.
+// Letters outside English (e.g. Arabic "م") take 2–4 bytes in UTF-8.
+function byteOwners(bytes) {
+  const owners = [];
+  for (let i = 0; i < bytes.length; ) {
+    const b = bytes[i];
+    const len = b < 0x80 ? 1 : b >= 0xf0 ? 4 : b >= 0xe0 ? 3 : 2;
+    const ch = new TextDecoder().decode(new Uint8Array(bytes.slice(i, i + len)));
+    for (let k = 0; k < len && i + k < bytes.length; k++) owners.push({ ch, k, len });
+    i += len;
+  }
+  return owners;
+}
 
 // Scene 1: each byte of the message flips into its 8 bits.
 export default function SceneBits({ trace, p }) {
   const bytes = trace.bytes;
   const n = bytes.length;
+  const owners = byteOwners([...bytes]);
+  const multi = owners.find((o) => o.len > 1);
 
   if (n === 0) {
     return (
@@ -28,13 +44,19 @@ export default function SceneBits({ trace, p }) {
 
   return (
     <g>
-      {bytes.map((b, i) => {
+      {multi && (
+        <text x={500} y={118} textAnchor="middle" className="mono" fontSize={16} fill={C.ink} opacity={0.7}>
+          one letter can be several bytes: “{multi.ch}” is {multi.len} bytes in UTF-8, so it gives {multi.len * 8} bits
+        </text>
+      )}
+      {Array.from(bytes, (b, i) => {
         const x = x0 + (i % cols) * (tileW + gap);
         const y = y0 + Math.floor(i / cols) * (tileH + gap);
         const appear = easeOut(seg(p, (i / n) * 0.15, (i / n) * 0.15 + 0.1));
         const start = 0.2 + (i / n) * 0.45;
         const flip = easeOut(seg(p, start, start + 0.25));
-        const ch = b >= 32 && b < 127 ? String.fromCharCode(b) : "·";
+        const o = owners[i];
+        const ch = o.len === 1 && (b < 32 || b >= 127) ? "·" : o.ch;
         return (
           <g key={i} opacity={appear} transform={`translate(0 ${(1 - appear) * 16})`}>
             <Block x={x} y={y} w={tileW} h={tileH} fill={flip > 0.5 ? C.blueLight : C.card} />
@@ -59,6 +81,11 @@ export default function SceneBits({ trace, p }) {
             >
               {toBin8(b)}
             </text>
+            {o.len > 1 && (
+              <text x={x + tileW - 6} y={y + 16} textAnchor="end" className="mono" fontSize={12} fill={C.ink} opacity={0.7}>
+                byte {o.k + 1}/{o.len}
+              </text>
+            )}
           </g>
         );
       })}

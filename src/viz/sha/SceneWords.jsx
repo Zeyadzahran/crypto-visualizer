@@ -1,7 +1,7 @@
-import { toHex32, sigma0, sigma1 } from "../crypto/sha256";
-import { Block } from "./Block";
-import { C, seg, lerp, clamp, easeOut, easeInOut } from "./util";
-import { WORDS_INTRO_MS, wordStart, wordDuration } from "./timeline";
+import { toHex32, sigma0, sigma1 } from "../../crypto/sha256";
+import { Block } from "../Block";
+import { C, seg, lerp, clamp, easeOut, easeInOut } from "../util";
+import { WORDS_INTRO_MS, wordStart, wordDuration } from "./pacing";
 
 // ---------- left: the 64-word grid ----------
 const CW = 62;

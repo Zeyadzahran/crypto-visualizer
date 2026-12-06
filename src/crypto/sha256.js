@@ -22,16 +22,16 @@ export const H0 = [
 ];
 
 // ---------- the small bit functions ----------
-export const rotr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0; // rotate right
-export const shr = (x, n) => x >>> n; // shift right
+const rotr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0; // rotate right
+const shr = (x, n) => x >>> n; // shift right
 
 // Used in the message schedule
 export const sigma0 = (x) => (rotr(x, 7) ^ rotr(x, 18) ^ shr(x, 3)) >>> 0;
 export const sigma1 = (x) => (rotr(x, 17) ^ rotr(x, 19) ^ shr(x, 10)) >>> 0;
 
 // Used in the compression rounds
-export const Sigma0 = (x) => (rotr(x, 2) ^ rotr(x, 13) ^ rotr(x, 22)) >>> 0;
-export const Sigma1 = (x) => (rotr(x, 6) ^ rotr(x, 11) ^ rotr(x, 25)) >>> 0;
+const Sigma0 = (x) => (rotr(x, 2) ^ rotr(x, 13) ^ rotr(x, 22)) >>> 0;
+const Sigma1 = (x) => (rotr(x, 6) ^ rotr(x, 11) ^ rotr(x, 25)) >>> 0;
 export const Ch = (e, f, g) => ((e & f) ^ (~e & g)) >>> 0; // "choose": e picks f or g bit by bit
 export const Maj = (a, b, c) => ((a & b) ^ (a & c) ^ (b & c)) >>> 0; // "majority" of a, b, c
 
@@ -131,5 +131,4 @@ export function sha256Trace(bytes) {
 
 // ---------- formatting helpers ----------
 export const toHex32 = (x) => x.toString(16).padStart(8, "0");
-export const toBin32 = (x) => x.toString(2).padStart(32, "0");
 export const toBin8 = (x) => x.toString(2).padStart(8, "0");

@@ -1,7 +1,7 @@
-import { K, toHex32 } from "../crypto/sha256";
-import { Block } from "./Block";
-import { C, seg, lerp, clamp, easeOut, easeInOut } from "./util";
-import { roundStart, roundDuration } from "./timeline";
+import { K, toHex32 } from "../../crypto/sha256";
+import { Block } from "../Block";
+import { C, seg, lerp, clamp, easeOut, easeInOut } from "../util";
+import { roundStart, roundDuration } from "./pacing";
 
 const NAMES = ["a", "b", "c", "d", "e", "f", "g", "h"];
 const RW = 104;

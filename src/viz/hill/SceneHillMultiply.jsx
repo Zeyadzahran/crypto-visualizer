@@ -1,6 +1,6 @@
 import { Block } from "../Block";
 import { C, seg, lerp, clamp, easeOut, easeInOut } from "../util";
-import { hillBlockStart, hillBlockDuration } from "./hillTimeline";
+import { hillBlockStart, hillBlockDuration } from "./pacing";
 
 const ROW_COLORS = [C.red, C.blue, "#8b3dff"];
 
