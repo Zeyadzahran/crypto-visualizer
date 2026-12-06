@@ -5,7 +5,7 @@ import { C, rowLayout } from "./util";
 
 // A letter tile: big letter, optional small line underneath (number, bits…).
 // Longer text (hex bytes, numbers) shrinks to fit unless `size` is given.
-export function Tile({ x, y, w, h, ch, sub, fill = C.card, color = C.ink, subColor = C.blue, shadow = 4, opacity = 1, size }) {
+export function Tile({ x, y, w, h, ch, sub, fill = C.card, color = C.ink, shadow = 4, opacity = 1, size }) {
   const len = String(ch).length;
   const fs = size ?? Math.min(h * (sub == null ? 0.55 : 0.42), w * 0.62, (w * 1.5) / Math.max(1, len));
   return (
@@ -22,7 +22,7 @@ export function Tile({ x, y, w, h, ch, sub, fill = C.card, color = C.ink, subCol
         {ch}
       </text>
       {sub != null && (
-        <text x={x + w / 2} y={y + h * 0.82} textAnchor="middle" className="mono" fontSize={Math.min(15, w * 0.3)} fill={subColor}>
+        <text x={x + w / 2} y={y + h * 0.82} textAnchor="middle" className="mono" fontSize={Math.min(15, w * 0.3)} fill={C.blue}>
           {sub}
         </text>
       )}
@@ -31,9 +31,9 @@ export function Tile({ x, y, w, h, ch, sub, fill = C.card, color = C.ink, subCol
 }
 
 // Small caption line under the scene title.
-export function Hint({ children, y = 112, x = 40, opacity = 0.65 }) {
+export function Hint({ children, y = 112 }) {
   return (
-    <text x={x} y={y} className="mono" fontSize={16} fill={C.ink} opacity={opacity}>
+    <text x={40} y={y} className="mono" fontSize={16} fill={C.ink} opacity={0.65}>
       {children}
     </text>
   );
@@ -50,9 +50,12 @@ export function Note({ children }) {
 
 // Input row on top and output row at the bottom for letter-by-letter scenes.
 // `active` = input indices being worked on now; `revealed` = how many output tiles to show.
-export function ProgressRows({ inTokens, outTokens, active = [], revealed = 0, yIn = 96, yOut = 520, x0 = 50, width = 900, maxW = 46 }) {
+const ROW_IN_Y = 96;
+const ROW_OUT_Y = 520;
+
+export function ProgressRows({ inTokens, outTokens, active = [], revealed = 0 }) {
   const n = Math.max(inTokens.length, outTokens.length);
-  const { w, x } = rowLayout(n, { width, x0, maxW, gap: 6 });
+  const { w, x } = rowLayout(n, { maxW: 46, gap: 6 });
   const h = Math.min(46, w * 1.1);
   return (
     <g>
@@ -62,7 +65,7 @@ export function ProgressRows({ inTokens, outTokens, active = [], revealed = 0, y
           <Tile
             key={`in${i}`}
             x={x(i)}
-            y={yIn}
+            y={ROW_IN_Y}
             w={w}
             h={h}
             ch={ch}
@@ -73,11 +76,11 @@ export function ProgressRows({ inTokens, outTokens, active = [], revealed = 0, y
         );
       })}
       {outTokens.map((ch, i) => (
-        <Tile key={`out${i}`} x={x(i)} y={yOut} w={w} h={h} ch={ch} fill={C.yellow} shadow={3} opacity={i < revealed ? 1 : 0} />
+        <Tile key={`out${i}`} x={x(i)} y={ROW_OUT_Y} w={w} h={h} ch={ch} fill={C.yellow} shadow={3} opacity={i < revealed ? 1 : 0} />
       ))}
       {outTokens.map((_, i) =>
         i < revealed ? null : (
-          <rect key={`slot${i}`} x={x(i)} y={yOut} width={w} height={h} fill="none" stroke={C.ink} strokeDasharray="4 4" opacity={0.3} />
+          <rect key={`slot${i}`} x={x(i)} y={ROW_OUT_Y} width={w} height={h} fill="none" stroke={C.ink} strokeDasharray="4 4" opacity={0.3} />
         ),
       )}
     </g>

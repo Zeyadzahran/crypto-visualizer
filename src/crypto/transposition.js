@@ -50,7 +50,7 @@ export function railFenceTrace(text, rails, mode = "encrypt") {
 // key 3421567 → read column 3 first, then 4, 2, 1, 5, 6, 7.
 // Returns colsByRank (0-based columns in read order) and rank (when each column is read, 1-based),
 // or null when the key isn't a permutation of 1..n.
-export function keyOrder(key) {
+function keyOrder(key) {
   const colsByRank = [...key].map((d) => Number(d) - 1);
   const valid = [...colsByRank].sort((a, b) => a - b).every((c, i) => c === i);
   if (!valid) return null;

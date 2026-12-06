@@ -1,6 +1,6 @@
 # CryptoViz — Cryptography X-Ray Lab
 
-An animated, step-by-step visual x-ray for **SHA-256**, **Hill Cipher**, and **DES**. Type any input, scrub the timeline back and forth, and inspect every intermediate bit, matrix product, subkey, S-box lookup, and round live.
+An animated, step-by-step visual x-ray for **SHA-256**, **DES**, **AES-128**, **Hill** and seven classical ciphers. Type any input, scrub the timeline back and forth, and inspect every intermediate bit, matrix product, subkey, S-box lookup, and round live.
 
 Built with React + Vite. All cryptographic algorithms are implemented by hand in pure JavaScript (zero crypto libraries) and animated in plain SVG.
 
@@ -48,7 +48,7 @@ Vernam XORs 5-bit letter codes (A=0 … Z=25), so its output is shown as bits.
 - `src/crypto/` — the algorithms, written by hand. Each returns a trace of every intermediate value.
 - `src/viz/` — the animated SVG scenes, one folder per algorithm (`sha/`, `des/`, `hill/`, `aes/`, `classic/`). Each scene is a pure function of the trace and its progress `p` (0 → 1). `sceneTimeline.js` turns a scene list into a playable timeline.
 - `src/viz/ciphers.js` — one entry per algorithm (inputs, keys, presets, scenes). Every algorithm uses the same page, `src/pages/CipherPage.jsx`; `HeroPage.jsx` is the home page.
-- `src/components/` — the nav bar, the player bar, the Hill matrix editor and the home page card previews.
+- `src/components/` — the player bar, the Hill matrix editor and the home page card previews.
 
 ## Controls
 

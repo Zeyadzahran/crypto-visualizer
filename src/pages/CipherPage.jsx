@@ -4,7 +4,6 @@ import { Note } from "../viz/parts";
 import { buildTimeline } from "../viz/sceneTimeline";
 import { usePlayer, useRestartOnChange } from "../viz/usePlayer";
 import StageFrame from "../viz/StageFrame";
-import NavBar from "../components/NavBar";
 import PlayerBar from "../components/PlayerBar";
 
 const lettersOnly = (raw, { max }) => raw.toUpperCase().replace(/[^A-Z]/g, "").slice(0, max);
@@ -92,7 +91,9 @@ export default function CipherPage({ cipher, onNavigate }) {
 
   return (
     <div className="page">
-      <NavBar onNavigate={onNavigate} />
+      <button type="button" className="home-btn" onClick={() => onNavigate("home")}>
+        ← CRYPTO-VIZ
+      </button>
 
       <header className="top">
         <Title text={cipher.title} />

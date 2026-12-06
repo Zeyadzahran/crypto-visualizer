@@ -27,7 +27,7 @@ export const FP = [
 ];
 
 // Permuted Choice 1 (PC-1): 64 -> 56 (drops parity bits 8, 16, ..., 64)
-export const PC1 = [
+const PC1 = [
   57, 49, 41, 33, 25, 17, 9,
   1, 58, 50, 42, 34, 26, 18,
   10, 2, 59, 51, 43, 35, 27,
@@ -39,7 +39,7 @@ export const PC1 = [
 ];
 
 // Permuted Choice 2 (PC-2): 56 -> 48
-export const PC2 = [
+const PC2 = [
   14, 17, 11, 24, 1, 5,
   3, 28, 15, 6, 21, 10,
   23, 19, 12, 4, 26, 8,
@@ -51,7 +51,7 @@ export const PC2 = [
 ];
 
 // Left circular shift schedule per round (1..16)
-export const SHIFTS = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1];
+const SHIFTS = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1];
 
 // Expansion table (E): 32 -> 48
 export const E = [
@@ -74,7 +74,7 @@ export const P = [
 ];
 
 // Standard DES S-Boxes S1..S8 (each 4 rows × 16 columns)
-export const SBOXES = [
+const SBOXES = [
   [
     [14, 4, 13, 1, 2, 15, 11, 8, 3, 10, 6, 12, 5, 9, 0, 7],
     [0, 15, 7, 4, 14, 2, 13, 1, 10, 6, 12, 11, 9, 5, 3, 8],
@@ -150,19 +150,19 @@ export const DES_PRESETS = [
 ];
 
 // ---------- bit helpers ----------
-export function permute(bits, table) {
+function permute(bits, table) {
   return table.map((pos) => bits[pos - 1]);
 }
 
-export function xorBits(a, b) {
+function xorBits(a, b) {
   return a.map((bit, i) => bit ^ b[i]);
 }
 
-export function rotLeft(bits, n) {
+function rotLeft(bits, n) {
   return [...bits.slice(n), ...bits.slice(0, n)];
 }
 
-export function bytesToBits(bytes) {
+function bytesToBits(bytes) {
   const bits = [];
   for (let i = 0; i < 8; i++) {
     const b = bytes[i] ?? 0;
@@ -182,7 +182,7 @@ export function bitsToHex(bits) {
   return out.toUpperCase();
 }
 
-export function bitsToAscii(bits) {
+function bitsToAscii(bits) {
   let out = "";
   for (let i = 0; i < bits.length; i += 8) {
     let v = 0;
@@ -213,7 +213,7 @@ export function asciiToBytes(text) {
 
 // Bytes → ASCII text with \xHH escapes for unprintable bytes and "\". Trailing zero bytes
 // are dropped because asciiToBytes pads with zeros anyway.
-export function bytesToAscii(bytes) {
+function bytesToAscii(bytes) {
   let end = bytes.length;
   while (end > 0 && bytes[end - 1] === 0) end--;
   return Array.from(bytes.slice(0, end), (b) =>

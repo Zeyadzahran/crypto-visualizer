@@ -25,30 +25,22 @@ body {
 
 .page { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
 
-/* ---------- navigation ---------- */
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+/* ---------- back-to-home button (top of every algorithm page) ---------- */
+.home-btn {
+  display: inline-block;
   margin-bottom: 18px;
-}
-.nav-btn {
   font-family: var(--display);
   font-size: 13px;
   letter-spacing: 0.4px;
   padding: 7px 14px;
-  background: var(--card);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--card);
   border: 2.5px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
   cursor: pointer;
 }
-.nav-btn:hover { background: #fff0b8; }
-.nav-btn:active { transform: translate(3px, 3px); box-shadow: none; }
-.nav-home { background: var(--ink); color: var(--card); }
-.nav-home:hover { background: var(--blue); color: #fff; }
+.home-btn:hover { background: var(--blue); color: #fff; }
+.home-btn:active { transform: translate(3px, 3px); box-shadow: none; }
 
 /* ---------- hero page ---------- */
 .hero-page { padding-top: 34px; padding-bottom: 56px; }

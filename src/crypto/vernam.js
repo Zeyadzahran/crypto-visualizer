@@ -2,7 +2,7 @@ import { onlyLetters, toNum } from "./mod26";
 
 // Vernam: XOR each letter's 5-bit code (A=0 … Z=25) with the key's
 
-export const bits5 = (n) => n.toString(2).padStart(5, "0");
+const bits5 = (n) => n.toString(2).padStart(5, "0");
 
 export function vernamTrace(text, keyText) {
   const input = onlyLetters(text);

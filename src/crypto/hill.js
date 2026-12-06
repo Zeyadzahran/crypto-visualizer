@@ -52,7 +52,7 @@ export function determinant(M) {
   return a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
 }
 
-export function adjugate(M) {
+function adjugate(M) {
   const n = M.length;
   if (n === 2) {
     return [
@@ -82,7 +82,7 @@ export function adjugate(M) {
   return C;
 }
 
-export function inverseMatrixMod26(M) {
+function inverseMatrixMod26(M) {
   const det = determinant(M);
   const detMod = mod(det, 26);
   const detInv = modInverse(detMod, 26);

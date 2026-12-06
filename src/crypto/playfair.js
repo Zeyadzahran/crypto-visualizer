@@ -3,7 +3,7 @@ import { ALPHABET, onlyLetters } from "./mod26";
 // Playfair: 5×5 keyword grid, encrypt letter pairs
 
 // Keyword letters first, then the rest; J shares a cell with I.
-export function playfairGrid(keyword) {
+function playfairGrid(keyword) {
   const letters = (onlyLetters(keyword) + ALPHABET).replace(/J/g, "I");
   return [...new Set(letters)].join("");
 }

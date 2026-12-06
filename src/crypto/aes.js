@@ -5,7 +5,7 @@
 // ---------- GF(2^8) math and the S-box ----------
 
 // Multiply two bytes in GF(2^8) with the AES polynomial x^8 + x^4 + x^3 + x + 1.
-export function gmul(a, b) {
+function gmul(a, b) {
   let p = 0;
   for (let i = 0; i < 8; i++) {
     if (b & 1) p ^= a;
@@ -35,7 +35,7 @@ SBOX.forEach((s, i) => {
   INV_SBOX[s] = i;
 });
 
-export const RCON = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36];
+const RCON = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36];
 export const MIX = [
   [2, 3, 1, 1],
   [1, 2, 3, 1],
@@ -50,7 +50,7 @@ export const INV_MIX = [
 ];
 
 export const hex2 = (b) => b.toString(16).toUpperCase().padStart(2, "0");
-export const toHex = (bytes) => bytes.map(hex2).join("");
+const toHex = (bytes) => bytes.map(hex2).join("");
 
 // ---------- the four round operations ----------
 
@@ -68,7 +68,7 @@ const addRoundKey = (s, key) => s.map((b, k) => b ^ key[k]);
 // ---------- key expansion ----------
 
 // 44 four-byte words; every 4th word goes through g = SubWord(RotWord(w)) ⊕ Rcon.
-export function expandKey(key) {
+function expandKey(key) {
   const words = [];
   const steps = [];
   for (let i = 0; i < 4; i++) words.push(key.slice(i * 4, i * 4 + 4));
@@ -92,14 +92,14 @@ export function expandKey(key) {
 }
 
 // Text → 16 bytes (UTF-8, cut at 16, padded with zero bytes).
-export function textBytes(text) {
+function textBytes(text) {
   const bytes = [...new TextEncoder().encode(text)].slice(0, 16);
   while (bytes.length < 16) bytes.push(0);
   return bytes;
 }
 
 // Hex → 16 bytes (non-hex ignored, padded with zeros).
-export function hexBytes(hex) {
+function hexBytes(hex) {
   const clean = hex.replace(/[^0-9a-fA-F]/g, "").slice(0, 32).padEnd(32, "0");
   return Array.from({ length: 16 }, (_, i) => parseInt(clean.slice(i * 2, i * 2 + 2), 16));
 }
