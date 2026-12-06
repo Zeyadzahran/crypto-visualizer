@@ -1,14 +1,44 @@
-# SHA-256 x-ray
+# CryptoViz — Cryptography X-Ray Lab
 
-An animated, step-by-step visualizer for SHA-256. Type a message and watch it go through every stage:
+An animated, step-by-step visual x-ray for **SHA-256**, **Hill Cipher**, and **DES**. Type any input, scrub the timeline back and forth, and inspect every intermediate bit, matrix product, subkey, S-box lookup, and round live.
 
-1. **text → bits**: each byte becomes 8 bits
-2. **pad to 512**: message bits + `1` + zeros + 64-bit length
-3. **16 → 64 words**: the message schedule, each new word built from 4 earlier ones with σ0 / σ1
-4. **64 rounds**: the compression function on registers a–h (temp1, temp2, shift)
-5. **add → hash**: add to H0–H7 and join into the final 256-bit hash
+Built with React + Vite. All cryptographic algorithms are implemented by hand in pure JavaScript (zero crypto libraries) and animated in plain SVG.
 
-SHA-256 is implemented by hand in [`src/crypto/sha256.js`](src/crypto/sha256.js) so every intermediate value can be shown.
+## Visualizers
+
+### Hero Lab (`#/`)
+A live 60fps interactive SVG x-ray bench running real **SHA-256**, **Hill-26** (with a rotating 26-letter mod-26 cipher wheel), and **DES-64** Feistel circuits simultaneously, paired with quick-launch algorithm cards.
+
+### 01 · SHA-256 (`#/sha256`)
+Full FIPS 180-4 single-block trace (`src/crypto/sha256.js`):
+1. **text → bits**: each byte flips into 8 bits
+2. **pad to 512**: message bits + `1` bit + zeros + 64-bit length
+3. **16 → 64 words**: message schedule with flying source words and `σ0` / `σ1`
+4. **64 rounds**: compression function on registers `a`–`h` (`temp1`, `temp2`, register shift)
+5. **add → hash**: add to `H0`–`H7` and glue into the final 256-bit hash
+
+### 02 · Hill Cipher (`#/hill`)
+Hand-rolled mod-26 polygraphic cipher (`src/crypto/hill.js`) supporting **2×2 & 3×3 editable key matrices**, **Encrypt / Decrypt** modes, one-click output swap, and classic presets (`2×2 classic`, `2×2 HILL`, `3×3 GYBNQKURP`):
+1. **text → nums**: maps `A=0..Z=25`, pads with `X`, and groups into `n×1` vectors
+2. **key matrix K / K⁻¹**: computes `det(K) mod 26`, checks `gcd(det, 26) = 1`, and derives `K⁻¹ mod 26`
+3. **K × P** (or **K⁻¹ × C**): row-by-row dot-product animation per vector block
+4. **mod 26**: subtracts multiples of 26 and maps remainders onto a live 26-letter alphabet tape
+5. **ciphertext / plaintext**: glues output tiles into the final string
+
+### 03 · DES (`#/des`)
+Full FIPS 46-3 64-bit Feistel block cipher (`src/crypto/des.js`) supporting **Encrypt / Decrypt** (reversed subkey schedule `K16..K1`), **HEX (64-bit)** and **ASCII (8-byte)** inputs, one-click output swap, and verified presets (including the official FIPS test vector `0123456789ABCDEF` + `133457799BBCDFF1` → `85E813540F0AB405`):
+1. **64-bit + IP**: Initial Permutation wire transfer and `L0` / `R0` 32-bit split
+2. **16 subkeys**: `PC-1` parity drop (64 → 56 bits), `C`/`D` circular shifts, and `PC-2` compression into `K1..K16`
+3. **F-function**: Round 1 deep x-ray (`E-box` 32→48, `⊕ K`, all 8 `S1..S8` row/col lookups, `P-box`)
+4. **16 rounds**: animated Feistel criss-cross (`Lᵢ = Rᵢ₋₁`, `Rᵢ = Lᵢ₋₁ ⊕ F(Rᵢ₋₁, Kᵢ)`)
+5. **FP → hex**: final 32-bit swap (`R16 || L16`), `FP` (`IP⁻¹`), and glued 64-bit hex output
+
+## Controls
+
+- **Play / Pause**: click `▶` / `❚❚` or press `Space`
+- **Restart**: click `↺`
+- **Speed**: toggle `0.5×` / `1×` / `2×`
+- **Scrub**: drag anywhere along the segmented timeline bar
 
 ## Run
 
@@ -17,6 +47,11 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173.
+Open http://localhost:5173.
 
-Built with React + Vite. The animation is plain SVG.
+## Scripts
+
+- `npm run dev` — start Vite dev server
+- `npm run build` — production bundle (`dist/`)
+- `npm run lint` — run `oxlint`
+- `npm run preview` — preview production build
