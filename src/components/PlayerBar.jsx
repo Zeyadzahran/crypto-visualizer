@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { barLayout } from "../viz/sceneTimeline";
+import { barLayout } from "../scenes/sceneTimeline";
 
 // `steps` (optional): { name, times } — adds ‹ / › buttons that pause on the
 // previous / next time in `times` (e.g. the end of each SHA-256 round).

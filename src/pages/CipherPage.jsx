@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
-import { initialKeys } from "../viz/ciphers";
-import { Note } from "../viz/parts";
-import { buildTimeline } from "../viz/sceneTimeline";
-import { usePlayer, useRestartOnChange } from "../viz/usePlayer";
-import StageFrame from "../viz/StageFrame";
+import { initialKeys } from "../algorithms";
+import { Note } from "../components/parts";
+import { buildTimeline } from "../scenes/sceneTimeline";
+import { usePlayer, useRestartOnChange } from "../scenes/usePlayer";
+import StageFrame from "../components/StageFrame";
 import PlayerBar from "../components/PlayerBar";
 
 const lettersOnly = (raw, { max }) => raw.toUpperCase().replace(/[^A-Z]/g, "").slice(0, max);
@@ -24,7 +24,7 @@ function Title({ text }) {
   );
 }
 
-// One page for every algorithm in src/viz/ciphers.js.
+// One page for every algorithm in src/algorithms/index.js.
 // Everything algorithm-specific (input rules, keys, presets, trace, scenes) comes from its entry.
 export default function CipherPage({ cipher, onNavigate }) {
   // Each mode keeps its own input, because the formats can differ (AES decrypt takes hex).

@@ -1,5 +1,5 @@
 import ScenePreview from "../components/previews/ScenePreview";
-import { CIPHERS } from "../viz/ciphers";
+import { CIPHERS } from "../algorithms";
 
 const ACCENTS = [
   { "--accent": "var(--yellow)", "--accent-ink": "var(--ink)" },
