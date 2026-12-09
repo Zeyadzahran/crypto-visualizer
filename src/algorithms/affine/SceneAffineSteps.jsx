@@ -1,18 +1,21 @@
 import { Arrow, Note, ProgressRows, Tile } from "../../components/parts";
 import { C, appear, stepAt } from "../../scenes/util";
 
-// Affine scene 2: walk through the message letter by letter.
+// Affine / Caesar scene 2: walk through the message letter by letter.
 export default function SceneAffineSteps({ trace, p }) {
   const { steps, a, b, aInv } = trace;
   if (steps.length === 0) return <Note>type letters A–Z to start</Note>;
   const dec = trace.mode === "decrypt";
   const { i, t } = stepAt(p, steps.length);
   const s = steps[i];
+  let applyText;
+  if (trace.caesar) applyText = dec ? `${s.x}−${b} = ${s.raw}` : `${s.x}+${b} = ${s.raw}`;
+  else applyText = dec ? `${aInv}·(${s.x}−${b}) = ${s.raw}` : `${a}·${s.x}+${b} = ${s.raw}`;
 
   const boxes = [
     { w: 84, label: dec ? "cipher" : "letter", text: s.ch, big: true },
-    { w: 120, label: dec ? "y" : "x", text: String(s.x) },
-    { w: 250, label: "apply key", text: dec ? `${aInv}·(${s.x}−${b}) = ${s.raw}` : `${a}·${s.x}+${b} = ${s.raw}` },
+    { w: 120, label: dec ? "c" : "p", text: String(s.x) },
+    { w: 250, label: "apply key", text: applyText },
     { w: 210, label: "mod 26", text: `${s.raw} mod 26 = ${s.y}` },
     { w: 84, label: dec ? "plain" : "cipher", text: s.out, big: true, hot: true },
   ];

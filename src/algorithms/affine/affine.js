@@ -1,6 +1,7 @@
 import { ALPHABET, mod, modInverse, onlyLetters, toChar, toNum } from "../mod26";
 
-// Affine: E(x) = (a·x + b) mod 26, D(y) = a⁻¹·(y − b) mod 26
+// Affine (course notation): c = (a·p + b) mod 26, p = a⁻¹·(c − b) mod 26.
+// Caesar is the special case a = 1, b = k: c = (p + k) mod 26.
 
 export function affineTrace(text, a, b, mode = "encrypt") {
   const input = onlyLetters(text);

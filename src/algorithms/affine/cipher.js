@@ -18,6 +18,23 @@ export const affine = {
     { id: "letters", label: "letter by letter", dur: perLetter(t.steps.length) * 1.4, View: SceneAffineSteps },
     result(t),
   ],
-  stages: ["a, b", "a·x + b", "mod 26", "cipher"],
+  stages: ["a, b", "a·p + b", "mod 26", "cipher"],
+  preview: "letters",
+};
+
+// Caesar: the affine cipher with a = 1 and b = k, shown with the lecture's formula c = (p + k) mod 26
+export const caesar = {
+  id: "caesar",
+  title: "CAESAR",
+  sample: "MEETMEAFTERTHETOGAPARTY",
+  maxChars: 24,
+  keys: [{ name: "k", label: "shift k", initial: "3", clean: digits(2), width: 56 }],
+  trace: (msg, k, mode) => ({ ...affineTrace(msg, 1, Number(k.k || 0) % 26, mode), caesar: true }),
+  scenes: (t) => [
+    { id: "key", label: "shift k", dur: 5000, View: SceneAffineKey },
+    { id: "letters", label: "letter by letter", dur: perLetter(t.steps.length) * 1.2, View: SceneAffineSteps },
+    result(t),
+  ],
+  stages: ["k", "p + k", "mod 26", "cipher"],
   preview: "letters",
 };
