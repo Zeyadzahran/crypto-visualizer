@@ -35,9 +35,9 @@ import { vigenere } from "./vigenere/cipher";
 import { mono } from "./mono/cipher";
 import { vernam } from "./vernam/cipher";
 import { railFence, rowTrans } from "./transposition/cipher";
-import { affine } from "./affine/cipher";
+import { affine, caesar } from "./affine/cipher";
 
-export const CIPHERS = [sha256, des, aes, hill, playfair, vigenere, mono, vernam, railFence, rowTrans, affine];
+export const CIPHERS = [sha256, des, aes, hill, playfair, vigenere, mono, vernam, railFence, rowTrans, caesar, affine];
 
 export const CIPHER_BY_ID = Object.fromEntries(CIPHERS.map((c) => [c.id, c]));
 

@@ -4,7 +4,7 @@ Watch cryptography algorithms run step by step. Type any input, scrub the timeli
 
 ![Home page](docs/home.gif)
 
-Covers **SHA-256**, **DES**, **AES-128** and 8 classical ciphers: Hill, Playfair, Vigenère, Monoalphabetic, Vernam, Rail Fence, Row Transposition and Affine. All the math is written by hand (no crypto libraries) and animated in plain SVG with React.
+Covers **SHA-256**, **DES**, **AES-128** and 9 classical ciphers: Hill, Playfair, Vigenère, Monoalphabetic, Vernam, Rail Fence, Row Transposition, Caesar and Affine. All the math is written by hand (no crypto libraries) and animated in plain SVG with React.
 
 | SHA-256 | DES |
 | --- | --- |

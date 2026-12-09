@@ -1,13 +1,14 @@
 import { Block } from "../../components/Block";
 import { C, seg, easeOut } from "../../scenes/util";
 
-function MatrixGrid({ matrix, x0, y0, cell, gap, fill, label, sublabel, highlight, opacity = 1 }) {
+function MatrixGrid({ matrix, x0, y0, cell, gap, fill, label, sublabel, highlight, opacity = 1, fontSize, shadow = 4 }) {
   const n = matrix.length;
   const total = n * cell + (n - 1) * gap;
   const bx1 = x0 - 16;
   const bx2 = x0 + total + 16;
   const by1 = y0 - 10;
   const by2 = y0 + total + 10;
+  const font = fontSize ?? (n === 2 ? 32 : 24);
 
   return (
     <g opacity={opacity}>
@@ -47,14 +48,14 @@ function MatrixGrid({ matrix, x0, y0, cell, gap, fill, label, sublabel, highligh
                 w={cell}
                 h={cell}
                 fill={highlight ? C.yellow : fill}
-                shadow={4}
+                shadow={shadow}
               />
               <text
                 x={x + cell / 2}
-                y={y + cell / 2 + 10}
+                y={y + cell / 2 + font * 0.36}
                 textAnchor="middle"
                 className="mono"
-                fontSize={n === 2 ? 32 : 24}
+                fontSize={font}
                 fill={C.ink}
               >
                 {val}
@@ -68,21 +69,24 @@ function MatrixGrid({ matrix, x0, y0, cell, gap, fill, label, sublabel, highligh
 }
 
 // Scene 2: Display key matrix K, compute det(K) mod 26, check gcd(det, 26) = 1,
-// and show K^-1 mod 26 (highlighted when decrypting).
+// show adj(K) and K^-1 = D^-1 · adj(K) mod 26 (highlighted when decrypting).
 export default function SceneHillMatrix({ trace, p }) {
-  const { n, keyMatrix, inverseMatrix, det, detMod26, detGcd, detInv, invertible, mode } = trace;
+  const { n, keyMatrix, adjMatrix, inverseMatrix, det, detMod26, detGcd, detInv, invertible, mode } = trace;
   const isDec = mode === "decrypt";
 
   const showK = easeOut(seg(p, 0, 0.22));
   const showDet = easeOut(seg(p, 0.24, 0.48));
   const showGcd = easeOut(seg(p, 0.5, 0.68));
-  const showInv = easeOut(seg(p, 0.7, 0.94));
+  const showAdj = easeOut(seg(p, 0.7, 0.82));
+  const showInv = easeOut(seg(p, 0.84, 0.98));
 
   const cell = n === 2 ? 92 : 68;
   const gap = 12;
   const matSize = n * cell + (n - 1) * gap;
   const kx = 100;
   const ky = 200 + (228 - matSize) / 2;
+  const adjCell = n === 2 ? 34 : 28;
+  const adjSize = n * adjCell + (n - 1) * 4;
 
   const detFormula =
     n === 2
@@ -144,7 +148,7 @@ export default function SceneHillMatrix({ trace, p }) {
           gcd({detMod26}, 26) = {detGcd}
         </text>
         <text x={378} y={404} className="mono" fontSize={15} fill={C.ink} opacity={0.8}>
-          {invertible ? `${detMod26}⁻¹ mod 26 = ${detInv}` : "no mod-26 inverse"}
+          {invertible ? `D⁻¹ = ${detMod26}⁻¹ mod 26 = ${detInv}` : "no mod-26 inverse"}
         </text>
       </g>
 
@@ -163,17 +167,6 @@ export default function SceneHillMatrix({ trace, p }) {
             sublabel={isDec ? "active" : ""}
             opacity={showInv}
           />
-          <text
-            x={708 + matSize / 2}
-            y={ky + matSize + 44}
-            textAnchor="middle"
-            className="mono"
-            fontSize={13}
-            fill={C.ink}
-            opacity={showInv * 0.65}
-          >
-            K · K⁻¹ ≡ I (mod 26)
-          </text>
         </g>
       ) : (
         <g opacity={showInv}>
@@ -186,6 +179,30 @@ export default function SceneHillMatrix({ trace, p }) {
           </text>
         </g>
       )}
+      {/* Bottom: adjugate, then K⁻¹ = D⁻¹ · adj(K) mod 26 */}
+      <g opacity={showAdj} transform={`translate(0 ${(1 - showAdj) * 16})`}>
+        <text x={100} y={482 + adjSize / 2 + 8} className="display" fontSize={20} fill={C.ink}>
+          adj(K) =
+        </text>
+        <MatrixGrid
+          matrix={adjMatrix}
+          x0={222}
+          y0={482}
+          cell={adjCell}
+          gap={4}
+          fill={C.card}
+          fontSize={15}
+          shadow={2}
+        />
+        <text x={222 + adjSize + 40} y={482 + adjSize / 2 - 6} className="mono" fontSize={16} fill={C.ink}>
+          {invertible ? "K⁻¹ = D⁻¹ · adj(K) mod 26" : "K⁻¹ needs D⁻¹, which does not exist"}
+        </text>
+        {invertible && (
+          <text x={222 + adjSize + 40} y={482 + adjSize / 2 + 20} className="mono" fontSize={16} fill={C.blue}>
+            = {detInv} · adj(K) mod 26 <tspan fill={C.ink} opacity={0.65}>(K · K⁻¹ ≡ I)</tspan>
+          </text>
+        )}
+      </g>
     </g>
   );
 }

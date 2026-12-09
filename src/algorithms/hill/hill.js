@@ -82,14 +82,6 @@ function adjugate(M) {
   return C;
 }
 
-function inverseMatrixMod26(M) {
-  const det = determinant(M);
-  const detMod = mod(det, 26);
-  const detInv = modInverse(detMod, 26);
-  if (detInv === null) return null;
-  const adj = adjugate(M);
-  return adj.map((row) => row.map((v) => mod(v * detInv, 26)));
-}
 
 export function hillTrace(rawText, keyMatrix, mode = "encrypt") {
   const n = keyMatrix.length;
@@ -103,7 +95,9 @@ export function hillTrace(rawText, keyMatrix, mode = "encrypt") {
   const detGcd = gcd(detMod26, 26);
   const detInv = modInverse(detMod26, 26);
   const invertible = detInv !== null;
-  const inverseMatrix = invertible ? inverseMatrixMod26(keyMatrix) : null;
+  // K⁻¹ = D⁻¹ · adj(K) mod 26, the method used in the lecture
+  const adjMatrix = adjugate(keyMatrix).map((row) => row.map((v) => mod(v, 26)));
+  const inverseMatrix = invertible ? adjMatrix.map((row) => row.map((v) => mod(v * detInv, 26))) : null;
 
   const isDecrypt = mode === "decrypt";
   const activeMatrix = isDecrypt && invertible ? inverseMatrix : keyMatrix;
@@ -168,6 +162,7 @@ export function hillTrace(rawText, keyMatrix, mode = "encrypt") {
     detGcd,
     detInv,
     invertible,
+    adjMatrix,
     inverseMatrix,
     canRun,
     blocks,
